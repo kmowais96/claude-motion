@@ -1,4 +1,4 @@
-export type Word = {w: string; style: 'n' | 'gold' | 'red'; t?: number};
+export type Word = {w: string; style: 'n' | 'gold' | 'red'; t?: number; hon?: string};
 export type Chunk = {start: number; words: Word[]};
 export type Arabic = {kind: 'ayah' | 'his'; text: string; ref: string; y: number; start: number};
 export type Scene = {
@@ -20,7 +20,8 @@ export type Reel = {
   total: number;
   series: string;
   book: string;
-  page: number;
+  /** A printed page, or a reference such as "no. 5075" for a Reel outside the series. */
+  page: number | string;
   handle: string;
   hook: Word[];
   action: Word[];
