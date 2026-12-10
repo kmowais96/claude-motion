@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Grain} from '../components/primitives';
 import {clamp01, easeOut, lerp, prog} from '../lib';
+import {BridgeLights} from './BridgeLights';
 import {P, SAFE, T, useBookFonts} from './theme';
 import type {Arabic, Chunk, Reel, Scene, Word} from './types';
 
@@ -16,10 +17,10 @@ const Still: React.FC<{scene: Scene; index: number; t: number}> = ({scene, index
   const opacity = index === 0 ? 1 : prog(t, scene.start, scene.start + DISSOLVE, (v) => v);
   return (
     <AbsoluteFill style={{opacity}}>
-      <Img
-        src={staticFile(scene.still)}
-        style={{width: '100%', height: '100%', objectFit: 'cover', transform: `translateX(${x}px) scale(${scale})`}}
-      />
+      <div style={{position: 'absolute', inset: 0, transform: `translateX(${x}px) scale(${scale})`}}>
+        <Img src={staticFile(scene.still)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+        {scene.lights ? <BridgeLights lights={scene.lights} t={t} view={scene.view} /> : null}
+      </div>
     </AbsoluteFill>
   );
 };
