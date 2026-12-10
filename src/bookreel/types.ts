@@ -1,6 +1,17 @@
 export type Word = {w: string; style: 'n' | 'gold' | 'red'; t?: number};
 export type Chunk = {start: number; words: Word[]};
 export type Arabic = {kind: 'ayah' | 'his'; text: string; ref: string; y: number; start: number; size?: number};
+/** A point of light on a drawn bridge (see BridgeLights.tsx). d: metres from the camera; v: metres a second away from it. */
+export type Light = {
+  kind: 'sun' | 'star' | 'lamp' | 'flicker';
+  d: number;
+  start: number;
+  v?: number;
+  lat?: number;
+  h?: number;
+  every?: number;
+  scale?: number;
+};
 export type Scene = {
   start: number;
   end: number;
@@ -10,6 +21,9 @@ export type Scene = {
   y: number;
   chunks: Chunk[];
   arabic: Arabic | null;
+  lights?: Light[];
+  /** Camera the bridge still was drawn with: horizon y and camera height in metres. */
+  view?: {hor: number; camH: number};
 };
 /** Written by scripts/bookreel.py to public/bookreel/<id>/timeline.json. */
 export type Reel = {

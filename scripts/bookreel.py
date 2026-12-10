@@ -142,6 +142,15 @@ def main():
             arabic["start"] = tok["t"] if tok else start + 0.2
         if s.get("turn"):
             turn = start
+        lights = []
+        for l in s.get("lights", []):
+            l = dict(l)
+            at = l.pop("at", None)
+            tok = next((t for c in s["chunks"] for t in c if at and norm(t["w"]) == norm(at)), None)
+            if at and tok is None:
+                sys.exit(f"scene {i + 1}: light 'at' word '{at}' is not in the scene text")
+            l["start"] = round(tok["t"] + l.pop("delay", 0), 3) if tok else round(start + l.pop("delay", 0), 3)
+            lights.append(l)
         out_scenes.append({
             "start": start,
             "still": f"bookreel/{rid}/{name}",
@@ -150,6 +159,8 @@ def main():
             "y": s.get("y", 1290),
             "chunks": chunks,
             "arabic": arabic,
+            **({"lights": lights} if lights else {}),
+            **({"view": s["view"]} if s.get("view") else {}),
         })
     for a, b in zip(out_scenes, out_scenes[1:]):
         a["end"] = b["start"]

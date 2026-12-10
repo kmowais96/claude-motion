@@ -33,6 +33,10 @@ Each scene in `day.json`:
 - `y` is the centre of the caption card (safe area is 270–1500). Pick it so the card misses the subject of the still.
 - `arabic` is optional: `kind` is `ayah` (Amiri Quran, in brackets) or `his` (the author's words, Amiri Bold); `at` is the spoken word it appears on.
   A long line can set `size` (font px, default 58 for an ayah, 72 otherwise) so it fits the 960 px card on one line.
+- `lights` (optional) puts moving points of light on a drawn perspective bridge (B29): a list of
+  `{"kind": "sun"|"star"|"lamp"|"flicker", "d": metres from the camera, "v": metres a second away, "lat", "h", "scale", "every", "at": word}`.
+  Each appears on its `at` word. The still must be drawn with the camera in `view` (`{"hor": horizon y, "camH": metres}`);
+  the geometry is in `BridgeLights.tsx`. A light faster than 10 m/s draws a streak.
 - `"hook": true` on the first scene shows the on-screen hook instead of captions, readable from frame 0.
 - `"turn": true` marks the scene where the answer lands and the sound swells. With `"badge": true` at the top of `day.json` a gold "?" sits next to the tag until the turn; it is off by default (Reel 01 used it, later Reels do not).
 
