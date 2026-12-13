@@ -33,18 +33,34 @@ const flickerLevel = (t: number) => {
 const Orb: React.FC<{light: Light; t: number; view: View; ghost?: number}> = ({light, t, view, ghost = 0}) => {
   const look = LOOK[light.kind];
   const t0 = light.start;
-  let run = Math.max(0, t - t0) * (light.v ?? 0);
-  if (light.every) run = run % (light.every * (light.v ?? 0));
+  const v = light.v ?? 0;
+  let el = Math.max(0, t - t0);
+  let caught = 0;
+  if (light.snag !== undefined && v > 0 && light.snag > light.d) {
+    const ts = (light.snag - light.d) / v;
+    const hold = light.hold ?? 2;
+    if (el > ts) {
+      caught = el < ts + hold ? Math.sin(((el - ts) / hold) * Math.PI) : 0;
+      el = el < ts + hold ? ts : el - hold;
+    }
+  }
+  let run = el * v;
+  if (light.every) run = run % (light.every * v);
   const d = light.d + run;
   if (d < 2.2 || d > 400) return null;
   const {x: cx, y: cy} = deckIn(view, d);
-  const x = cx + (F * (light.lat ?? 0)) / d;
+  const x = cx + (F * (light.lat ?? 0)) / d + caught * Math.sin(t * 31) * Math.max(1.5, 60 / d);
   const y = cy - (F * (light.h ?? look.h)) / d;
   const r = Math.max(2.2, (F * look.r * (light.scale ?? 1)) / d);
   const appear = prog(t, t0, t0 + 0.5, easeOut);
   const fog = Math.exp(-d / 90);
   let level = appear * fog * (ghost ? 0.5 * (1 - ghost) : 1);
   if (light.kind === 'flicker') level *= flickerLevel(t - t0);
+  if (caught) level *= 1 - 0.45 * caught;
+  if (light.outAt !== undefined && t > light.outAt) {
+    const k = t - light.outAt;
+    level *= k < 0.9 ? (1 - k / 0.9) * (0.6 + 0.4 * Math.abs(Math.sin(k * 23))) : 0;
+  }
   if (light.kind === 'lamp') level *= 0.92 + 0.08 * Math.sin(t * 9 + light.d);
   if (light.kind === 'star') level *= 0.9 + 0.1 * Math.sin(t * 5 + light.d * 3);
   if (level <= 0.002) return null;
