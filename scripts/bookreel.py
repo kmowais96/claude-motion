@@ -150,6 +150,12 @@ def main():
             if at and tok is None:
                 sys.exit(f"scene {i + 1}: light 'at' word '{at}' is not in the scene text")
             l["start"] = round(tok["t"] + l.pop("delay", 0), 3) if tok else round(start + l.pop("delay", 0), 3)
+            out_w = l.pop("out", None)
+            if out_w:
+                otok = next((t for c in s["chunks"] for t in c if norm(t["w"]) == norm(out_w)), None)
+                if otok is None:
+                    sys.exit(f"scene {i + 1}: light 'out' word '{out_w}' is not in the scene text")
+                l["outAt"] = otok["t"]
             lights.append(l)
         out_scenes.append({
             "start": start,

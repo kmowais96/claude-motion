@@ -11,6 +11,11 @@ export type Light = {
   h?: number;
   every?: number;
   scale?: number;
+  /** Caught at d = snag (metres) and held there for hold seconds, shaking, then let go. */
+  snag?: number;
+  hold?: number;
+  /** Time it sputters out for good (from the `out` word in day.json). */
+  outAt?: number;
 };
 export type Scene = {
   start: number;

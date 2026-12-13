@@ -37,6 +37,8 @@ Each scene in `day.json`:
   `{"kind": "sun"|"star"|"lamp"|"flicker", "d": metres from the camera, "v": metres a second away, "lat", "h", "scale", "every", "at": word}`.
   Each appears on its `at` word. The still must be drawn with the camera in `view` (`{"hor": horizon y, "camH": metres}`);
   the geometry is in `BridgeLights.tsx`. A light faster than 10 m/s draws a streak.
+  `"snag": d, "hold": s` catches a moving light at `d` metres and holds it there, shaking and dimmed, for `s` seconds before it
+  goes on (B30's hooks); `"out": word` makes a light sputter out for good on that word.
 - `"hook": true` on the first scene shows the on-screen hook instead of captions, readable from frame 0.
 - `"turn": true` marks the scene where the answer lands and the sound swells. With `"badge": true` at the top of `day.json` a gold "?" sits next to the tag until the turn; it is off by default (Reel 01 used it, later Reels do not).
 
