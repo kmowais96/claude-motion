@@ -1,0 +1,69 @@
+{
+  "handle": "@tazkiyyahguide",
+  "slides": [
+    {
+      "scene": "cover",
+      "title": "How the Sahaba raised kids who longed for Jannah",
+      "note": "6 ways. All from authentic hadith."
+    },
+    {
+      "scene": "hook",
+      "title": "Rules tell kids what to do. A destination tells them why."
+    },
+    {
+      "scene": "roots",
+      "title": "Roots before branches.",
+      "quote": "“We learned īmān before we learned the Qur'an.”",
+      "src": "Jundub, Ibn Mājah 61, ṣaḥīḥ (al-Albānī)"
+    },
+    {
+      "scene": "ask",
+      "title": "Ask. Then listen.",
+      "quote": "He ﷺ asked: “Which tree is like the believer?” Young Ibn ʿUmar knew.",
+      "src": "Bukhārī 131, ṣaḥīḥ"
+    },
+    {
+      "scene": "bigger",
+      "title": "Whatever they dream, Jannah is bigger.",
+      "quote": "“What no eye has seen, no ear has heard…”",
+      "src": "Bukhārī 3244, ṣaḥīḥ"
+    },
+    {
+      "scene": "fork",
+      "title": "The Fire is what Allah saves us from.",
+      "quote": "“Praise be to Allah who saved him from the Fire.”",
+      "src": "said of a young boy, Bukhārī 1356, ṣaḥīḥ"
+    },
+    {
+      "scene": "chart",
+      "title": "Fewer words. More remembered.",
+      "quote": "“O boy, I will teach you some words…”",
+      "src": "to young Ibn ʿAbbās, Tirmidhī 2516, ḥasan ṣaḥīḥ"
+    },
+    {
+      "scene": "stairs",
+      "title": "Small steps. Soft hands.",
+      "quote": "The children fasted, “and we made them toys of wool.”",
+      "src": "al-Rubayyiʿ, Bukhārī 1960, ṣaḥīḥ"
+    },
+    {
+      "scene": "list",
+      "title": "Save this. Try one tonight.",
+      "items": [
+        "Faith before words",
+        "Ask, then listen",
+        "Jannah is bigger than that",
+        "The Fire, with hope",
+        "One child, one sentence",
+        "Small steps, soft hands"
+      ]
+    },
+    {
+      "scene": "sunrise",
+      "arabic": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ",
+      "quote": "“Our Lord, grant us from our spouses and children the coolness of our eyes.”",
+      "src": "Qur'an 25:74",
+      "title": "Send this to a parent raising little Muslims."
+    }
+  ]
+}

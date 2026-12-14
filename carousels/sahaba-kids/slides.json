@@ -1,0 +1,113 @@
+{
+  "name": "sahaba-kids",
+  "brand": "Tazkiyyah Guide",
+  "handle": "@tazkiyyahguide",
+  "slides": [
+    {
+      "type": "cover",
+      "title": "How the Sahaba raised children who longed for Jannah",
+      "sub": "Six ways, all from authentic hadith.",
+      "ground": "palm",
+      "shape": "palm"
+    },
+    {
+      "type": "hook",
+      "line1": "We teach our kids what to do.",
+      "line2": "They taught theirs where they were going.",
+      "body": "Swipe for how.",
+      "ground": "date",
+      "shape": "gate"
+    },
+    {
+      "type": "method",
+      "title": "Faith first",
+      "arabic": "تَعَلَّمْنَا الْإِيمَانَ قَبْلَ أَنْ نَتَعَلَّمَ الْقُرْآنَ",
+      "quote": "“We learned īmān before we learned the Qur'an.”",
+      "grade": "sahih",
+      "src": "Ibn Mājah 61",
+      "try": "Before a surah, tell them who Allah is.",
+      "ground": "palm",
+      "shape": "seedling",
+      "gradeNote": "ṣaḥīḥ, al-Albānī"
+    },
+    {
+      "type": "method",
+      "title": "Ask, don't lecture",
+      "arabic": "إِنَّ مِنَ الشَّجَرِ شَجَرَةً لَا يَسْقُطُ وَرَقُهَا",
+      "quote": "“Tell me: which tree is like the believer?”",
+      "grade": "sahih",
+      "src": "Bukhārī 131",
+      "try": "Ask: “What will you see first in Jannah?”",
+      "ground": "olive",
+      "shape": "palm"
+    },
+    {
+      "type": "method",
+      "title": "Make Jannah huge",
+      "arabic": "مَا لَا عَيْنٌ رَأَتْ، وَلَا أُذُنٌ سَمِعَتْ",
+      "quote": "“What no eye has seen, no ear has heard…”",
+      "grade": "sahih",
+      "src": "Bukhārī 3244",
+      "try": "Whatever they dream, Jannah is better.",
+      "ground": "pomegranate",
+      "shape": "pomegranate"
+    },
+    {
+      "type": "method",
+      "title": "The Fire, with hope",
+      "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَنْقَذَهُ مِنَ النَّارِ",
+      "quote": "“Praise be to Allah who saved him from the Fire.”",
+      "grade": "sahih",
+      "src": "Bukhārī 1356",
+      "try": "Say the du'a together, three times.",
+      "ground": "night",
+      "shape": "lamp"
+    },
+    {
+      "type": "method",
+      "title": "One child, few words",
+      "arabic": "يَا غُلَامُ، إِنِّي أُعَلِّمُكَ كَلِمَاتٍ",
+      "quote": "“O boy, I will teach you some words…”",
+      "grade": "sahih",
+      "src": "Tirmidhī 2516",
+      "try": "One child. One sentence. Every day.",
+      "ground": "date",
+      "shape": "footprints",
+      "gradeNote": "ḥasan ṣaḥīḥ"
+    },
+    {
+      "type": "method",
+      "title": "Practise gently",
+      "arabic": "وَنَجْعَلُ لَهُمُ اللُّعْبَةَ مِنَ الْعِهْنِ",
+      "quote": "“…and we made them toys of wool.”",
+      "grade": "sahih",
+      "src": "Bukhārī 1960",
+      "try": "Small deeds, soft hands.",
+      "ground": "wool",
+      "shape": "yarn"
+    },
+    {
+      "type": "summary",
+      "title": "Pick one. Start tonight.",
+      "items": [
+        "Faith before words",
+        "Ask, don't lecture",
+        "Jannah is better than that",
+        "The Fire, with hope",
+        "One child, a few words",
+        "Practise gently"
+      ],
+      "ground": "paper"
+    },
+    {
+      "type": "cta",
+      "arabic": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+      "translation": "“Our Lord, make our children the coolness of our eyes.”",
+      "grade": "quran",
+      "src": "al-Furqān 25:74",
+      "line": "Send this to a parent raising little Muslims.",
+      "ground": "palm",
+      "shape": "palms"
+    }
+  ]
+}

@@ -83,3 +83,13 @@ npm run studio                                # live preview, scrub any frame
 ```
 
 To voice a new reel without Claude: record or generate one clip per scene into `reels/<name>/vo/`, fill the caption times from any word-timestamp tool, then run the build.
+
+## 6. Carousels (same sourcing rules)
+
+`node scripts/sketch-carousel.mjs <name>` renders `carousels/<name>/sketch.json` into 1080×1350 PNGs in `carousels/<name>/sketch/`: one hand-drawn metaphor per slide (roughjs ink on white, one yellow accent, Kalam lettering, faceless stick figures only, never a depiction of the Prophet ﷺ or a Companion). Scenes are functions in the script; add one per new idea.
+
+- One idea per slide: a headline of at most ~8 words, one drawing, one short quote with its source and grade underneath. If a slide needs a paragraph, split it or cut it.
+- Slide 1 is the promise, slide 2 is a second hook (Instagram re-shows it), the last two are a save-worthy checklist and a send/du'a CTA.
+- Avoid the generated-design defaults (all-caps eyebrows, mono labels, `·` meta, one accented word, glows, 01/02 markers on unordered lists): see the `avoid-ai-design` catalog.
+- `scripts/carousel.mjs` is an alternative paper-cut renderer (flat colour grounds from `slides.json`).
+- Write `POST.md` with the reference table, caption, pinned comment and alt text.
