@@ -191,3 +191,54 @@ def pad(duration, chords, volume=None, detune=0.6, tremolo=0.23, xfade=0.35):
             left[i] += sl * v
             right[i] += sr * v
     return left, right
+
+
+def rumble(duration, volume=None):
+    """Low fire roar under everything, a non-musical bed; volume(t) shapes it over time."""
+    n = int(duration * SR)
+    lo = bandnoise(n, lambda k: 70 + 25 * math.sin(k / SR * 0.7), q=0.5)
+    mid = bandnoise(n, lambda k: 320 + 120 * math.sin(k / SR * 1.9), q=0.7)
+    out = []
+    for k in range(n):
+        tt = k / SR
+        breath = 0.8 + 0.2 * math.sin(tt * 1.3) * math.sin(tt * 0.47)
+        v = volume(tt) if volume else 1.0
+        out.append((lo[k] * 2.4 + mid[k] * 0.5) * breath * v)
+    return out
+
+
+def crackle(duration, density=7.0, volume=None):
+    """Fire crackle: sparse dry pops on top of a rumble; density is pops per second."""
+    n = int(duration * SR)
+    out = [0.0] * n
+    t = 0.0
+    while t < duration:
+        t += random.expovariate(density)
+        i0 = int(t * SR)
+        m = int(random.uniform(0.004, 0.02) * SR)
+        burst = bandnoise(m, lambda k, fc=random.uniform(1500, 5000): fc, q=0.4)
+        g = random.uniform(0.2, 1.0) * (volume(t) if volume else 1.0)
+        for k in range(m):
+            if i0 + k < n:
+                out[i0 + k] += burst[k] * math.exp(-k / (0.003 * SR)) * g * 2.5
+    return out
+
+
+def bubble(f0=None):
+    """One boiling bubble: a short wet pitch-up plop."""
+    f0 = f0 or random.uniform(260, 520)
+    n = int(0.09 * SR)
+    out = []
+    ph = 0.0
+    for k in range(n):
+        tt = k / SR
+        ph += 2 * math.pi * f0 * (1 + 9 * tt) / SR
+        out.append(math.sin(ph) * math.exp(-tt / 0.025) * min(1, k / 60))
+    return out
+
+
+def ignite(dur=0.9):
+    """Flame catching: a breathy low-mid burst for a fire or ember flaring up."""
+    n = int(dur * SR)
+    noise = bandnoise(n, lambda k: 180 + 1400 * (1 - k / n) ** 2, q=0.6)
+    return [noise[k] * math.sin(math.pi * min(1, k / (0.08 * SR)) / 2) * math.exp(-k / (0.35 * SR)) * 2.2 for k in range(n)]

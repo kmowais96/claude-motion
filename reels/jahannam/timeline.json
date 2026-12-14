@@ -1,0 +1,429 @@
+{
+ "fps": 30,
+ "duration": 88.6,
+ "title": "What does Jahannam actually look like?",
+ "brand": "Tazkiyyah Guide",
+ "handle": "@tazkiyyahguide",
+ "cta": "Share this so someone else says it too.",
+ "outro": 85,
+ "scenes": [
+  {
+   "id": "hook",
+   "visual": "ember",
+   "grade": "sahih",
+   "src": "Ṣaḥīḥ al-Bukhārī 6561 · Ṣaḥīḥ Muslim 213",
+   "start": 0.35,
+   "end": 6.718,
+   "vo": "reels/jahannam/build/01-hook.wav",
+   "captions": [
+    {
+     "t": 0.493,
+     "text": "The *lightest* punishment"
+    },
+    {
+     "t": 1.564,
+     "text": "in Hell?"
+    },
+    {
+     "t": 2.779,
+     "text": "A man wears"
+    },
+    {
+     "t": 3.529,
+     "text": "two *sandals of fire,*"
+    },
+    {
+     "t": 5.029,
+     "text": "and his brain"
+    },
+    {
+     "t": 5.779,
+     "text": "*boils* from them."
+    }
+   ],
+   "marks": {
+    "sandals": 3.529,
+    "boil": 5.779
+   }
+  },
+  {
+   "id": "fire",
+   "visual": "flame70",
+   "grade": "sahih",
+   "src": "Ṣaḥīḥ al-Bukhārī 3265",
+   "start": 7.068,
+   "end": 12.926,
+   "vo": "reels/jahannam/build/02-fire.wav",
+   "captions": [
+    {
+     "t": 7.14,
+     "text": "The fire you know"
+    },
+    {
+     "t": 8.318,
+     "text": "is *one part* of seventy."
+    },
+    {
+     "t": 10.068,
+     "text": "Each of the other parts"
+    },
+    {
+     "t": 11.068,
+     "text": "burns as hot"
+    },
+    {
+     "t": 11.854,
+     "text": "as *all of ours.*"
+    }
+   ],
+   "marks": {
+    "seventy": 9.14,
+    "others": 10.068
+   }
+  },
+  {
+   "id": "reins",
+   "visual": "reins",
+   "grade": "sahih",
+   "src": "Ṣaḥīḥ Muslim 2842",
+   "start": 13.276,
+   "end": 20.79,
+   "vo": "reels/jahannam/build/03-reins.wav",
+   "captions": [
+    {
+     "t": 13.347,
+     "text": "On the Day of Judgement,"
+    },
+    {
+     "t": 14.776,
+     "text": "it is dragged forward"
+    },
+    {
+     "t": 15.883,
+     "text": "by *70,000 reins.*"
+    },
+    {
+     "t": 17.99,
+     "text": "Each rein is pulled"
+    },
+    {
+     "t": 19.026,
+     "text": "by *70,000 angels.*"
+    }
+   ],
+   "marks": {
+    "reins": 16.062,
+    "angels": 19.205
+   }
+  },
+  {
+   "id": "depth",
+   "visual": "stone",
+   "grade": "sahih",
+   "src": "Ṣaḥīḥ Muslim 2844",
+   "start": 21.14,
+   "end": 26.295,
+   "vo": "reels/jahannam/build/04-depth.wav",
+   "captions": [
+    {
+     "t": 21.283,
+     "text": "Drop a stone"
+    },
+    {
+     "t": 22.068,
+     "text": "from its edge,"
+    },
+    {
+     "t": 23.068,
+     "text": "and it falls"
+    },
+    {
+     "t": 23.711,
+     "text": "for *seventy years*"
+    },
+    {
+     "t": 24.997,
+     "text": "before it reaches the bottom."
+    }
+   ],
+   "marks": {
+    "drop": 21.497,
+    "years": 23.997,
+    "bottom": 25.961
+   }
+  },
+  {
+   "id": "body",
+   "visual": "body",
+   "grade": "sahih",
+   "src": "Ṣaḥīḥ Muslim 2851",
+   "start": 26.645,
+   "end": 34.514,
+   "vo": "reels/jahannam/build/05-body.wav",
+   "captions": [
+    {
+     "t": 26.717,
+     "text": "The body is enlarged"
+    },
+    {
+     "t": 28.145,
+     "text": "so it *feels more.*"
+    },
+    {
+     "t": 29.645,
+     "text": "A molar the size"
+    },
+    {
+     "t": 30.717,
+     "text": "of *Mount Uḥud.*"
+    },
+    {
+     "t": 32.145,
+     "text": "Skin,"
+    },
+    {
+     "t": 32.931,
+     "text": "*three days' journey* thick."
+    }
+   ],
+   "marks": {
+    "grow": 27.288,
+    "uhud": 30.86,
+    "skin": 32.145
+   }
+  },
+  {
+   "id": "skin",
+   "visual": "skin",
+   "grade": "quran",
+   "src": "Sūrat an-Nisāʾ 4:56",
+   "arabic": "كُلَّمَا نَضِجَتْ جُلُودُهُم بَدَّلْنَاهُمْ جُلُودًا غَيْرَهَا",
+   "start": 34.864,
+   "end": 39.438,
+   "vo": "reels/jahannam/build/06-skin.wav",
+   "captions": [
+    {
+     "t": 34.935,
+     "text": "And every time"
+    },
+    {
+     "t": 35.792,
+     "text": "the skin *burns through,*"
+    },
+    {
+     "t": 37.364,
+     "text": "Allah replaces it"
+    },
+    {
+     "t": 38.507,
+     "text": "with *new skin.*"
+    }
+   ],
+   "marks": {
+    "burn": 36.007,
+    "renew": 37.792
+   }
+  },
+  {
+   "id": "food",
+   "visual": "food",
+   "grade": "quran",
+   "src": "aṣ-Ṣāffāt 37:62–66 · Muḥammad 47:15",
+   "arabic": "طَلْعُهَا كَأَنَّهُ رُءُوسُ الشَّيَاطِينِ",
+   "arabic2": "وَسُقُوا مَاءً حَمِيمًا فَقَطَّعَ أَمْعَاءَهُمْ",
+   "start": 39.788,
+   "end": 47.577,
+   "vo": "reels/jahannam/build/07-food.wav",
+   "captions": [
+    {
+     "t": 39.86,
+     "text": "Their food is *Zaqqūm,*"
+    },
+    {
+     "t": 41.788,
+     "text": "fruit like"
+    },
+    {
+     "t": 42.431,
+     "text": "the *heads of devils.*"
+    },
+    {
+     "t": 44.074,
+     "text": "Their drink is"
+    },
+    {
+     "t": 45.002,
+     "text": "*boiling water*"
+    },
+    {
+     "t": 45.717,
+     "text": "that tears the intestines apart."
+    }
+   ],
+   "marks": {
+    "tree": 40.681,
+    "drink": 44.074
+   }
+  },
+  {
+   "id": "weak",
+   "visual": "weak",
+   "grade": "weak",
+   "src": "at-Tirmidhī · Musnad Aḥmad — chains weak or disputed",
+   "start": 47.927,
+   "end": 63.147,
+   "vo": "reels/jahannam/build/08-weak.wav",
+   "captions": [
+    {
+     "t": 48.069,
+     "text": "Some reports describe"
+    },
+    {
+     "t": 49.319,
+     "text": "a mountain of fire"
+    },
+    {
+     "t": 50.427,
+     "text": "called *Ṣaʿūd,*"
+    },
+    {
+     "t": 51.498,
+     "text": "climbed for seventy years,"
+    },
+    {
+     "t": 53.212,
+     "text": "then fallen from,"
+    },
+    {
+     "t": 54.284,
+     "text": "*forever.*"
+    },
+    {
+     "t": 55.498,
+     "text": "Others mention snakes"
+    },
+    {
+     "t": 56.569,
+     "text": "with necks like camels."
+    },
+    {
+     "t": 58.427,
+     "text": "These chains are"
+    },
+    {
+     "t": 59.141,
+     "text": "*weak or disputed,*"
+    },
+    {
+     "t": 60.427,
+     "text": "so we don't attribute them"
+    },
+    {
+     "t": 61.569,
+     "text": "to the Prophet ﷺ."
+    }
+   ],
+   "marks": {
+    "mountain": 49.319,
+    "fall": 53.212,
+    "snakes": 55.498,
+    "weak": 59.141
+   }
+  },
+  {
+   "id": "myth",
+   "visual": "myth",
+   "grade": "fabricated",
+   "src": "Ibn Bāz, fatwa: mawḍūʿ — no basis",
+   "start": 63.497,
+   "end": 70.079,
+   "vo": "reels/jahannam/build/09-myth.wav",
+   "captions": [
+    {
+     "t": 63.569,
+     "text": "And that viral story"
+    },
+    {
+     "t": 64.676,
+     "text": "about women hanging by their hair"
+    },
+    {
+     "t": 66.033,
+     "text": "on the Night Journey?"
+    },
+    {
+     "t": 67.247,
+     "text": "Scholars ruled it"
+    },
+    {
+     "t": 68.176,
+     "text": "*fabricated,*"
+    },
+    {
+     "t": 68.89,
+     "text": "with *no basis* at all."
+    }
+   ],
+   "marks": {
+    "stamp": 68.176
+   }
+  },
+  {
+   "id": "hadith",
+   "visual": "dawn",
+   "grade": "sahih",
+   "src": "Jāmiʿ at-Tirmidhī 2572 · ṣaḥīḥ (al-Albānī)",
+   "start": 70.429,
+   "end": 80.232,
+   "vo": "reels/jahannam/build/10-hadith.wav",
+   "captions": [
+    {
+     "t": 70.501,
+     "text": "The Prophet ﷺ said:"
+    },
+    {
+     "t": 72.929,
+     "text": "whoever asks Allah"
+    },
+    {
+     "t": 74.215,
+     "text": "for protection from the Fire"
+    },
+    {
+     "t": 75.572,
+     "text": "*three times,*"
+    },
+    {
+     "t": 76.679,
+     "text": "the Fire itself says,"
+    },
+    {
+     "t": 78.465,
+     "text": "*“O Allah, protect him.”*"
+    }
+   ],
+   "marks": {
+    "three": 75.572
+   }
+  },
+  {
+   "id": "dua",
+   "visual": "dua",
+   "grade": "sahih",
+   "src": "Jāmiʿ at-Tirmidhī 2572 · ṣaḥīḥ (al-Albānī)",
+   "arabic": "اللَّهُمَّ أَجِرْنِي مِنَ النَّارِ",
+   "start": 80.582,
+   "end": 84.6,
+   "vo": "reels/jahannam/build/11-dua.wav",
+   "captions": [
+    {
+     "t": 80.797,
+     "text": "So say it *now.*"
+    }
+   ],
+   "marks": {
+    "dua": 82.154
+   }
+  }
+ ]
+}

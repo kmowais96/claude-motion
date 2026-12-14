@@ -12,5 +12,5 @@ Config.setPixelFormat('yuv420p');
 const browser = process.env.REMOTION_BROWSER ?? '/usr/bin/chromium';
 if (fs.existsSync(browser)) {
   Config.setBrowserExecutable(browser);
-  Config.setChromeMode('chrome-for-testing');
+  Config.setChromeMode(browser.includes('headless') ? 'headless-shell' : 'chrome-for-testing');
 }

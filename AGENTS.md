@@ -10,6 +10,7 @@ The skills in `.claude/skills/` are the core of this repo. Claude Code and Curso
 - `review-loop/SKILL.md`: how to look at your own renders and what to check. Mandatory before saying a video is done.
 - `sound-design/SKILL.md`: writing a cue sheet for the `sfx` engine, levels, mastering, adding generators.
 - `web-sims/SKILL.md`: simulations and 3D pieces built as one HTML page and captured frame by frame to 60 fps (`sims/`).
+- `evidence-reel/SKILL.md`: 9:16 Islamic reminder reels where every claim carries an on-screen grade (Qur'an, sahih, weak, fabricated): script → voice → `reels/<name>/` → `node scripts/reel-build.mjs <name>`.
 
 ## Making a video
 
@@ -36,6 +37,7 @@ When the idea is a simulation (agents, particles, a machine the camera flies thr
 | `python3 -m sfx --list` | sound generators and what each is for |
 | `python3 -m sfx sfx/cues/<name>.py` | render a cue sheet → mastered WAV (−14 LUFS) |
 | `npm run wave -- <wav or mp4> --timeline <json>` | waveform with beat markers + loudness check |
+| `node scripts/reel-build.mjs <name> [--short] [--draft]` | evidence reel: timeline from VO → sound → render → mux → cover → loudness |
 | `npm run typecheck` | TypeScript check |
 
 Mux picture and sound:
@@ -61,6 +63,7 @@ src/components/          reusable pieces: primitives (Mask, Roll, Spark, Grain, 
 src/EffortVideo.tsx      example piece; its scenes in src/scenes/, its timeline in timeline.json
 src/ArticleCover.tsx     example still: a 2000×800 cover drawn from the same timeline
 examples/                gallery: prompt, process and result for each piece
+reels/<name>/            evidence reels: script.json, vo/, generated timelines (engine in src/reel/)
 sims/                    web sims → video: kit/, build.mjs, capture.mjs, beats.py, examples crawlers/ dossier/ engine/
 sfx/dsp.py               filters, oscillators, reverb for longer sound scripts (used by sims/engine/sound.py)
 ```

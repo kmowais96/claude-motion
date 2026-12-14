@@ -1,0 +1,127 @@
+{
+  "title": "What does Jahannam actually look like?",
+  "brand": "Tazkiyyah Guide",
+  "handle": "@tazkiyyahguide",
+  "tempo": 1.12,
+  "gap": 0.35,
+  "lead": 0.35,
+  "outro": 3.6,
+  "voice": "ElevenLabs eleven_v4 · Steven – Deep Documentary Narrator (VMCgCMbBs53ElBxVD4VB)",
+  "scenes": [
+    {
+      "id": "hook", "vo": "vo/v01.mp3", "visual": "ember",
+      "grade": "sahih", "src": "Ṣaḥīḥ al-Bukhārī 6561 · Ṣaḥīḥ Muslim 213",
+      "say": "[low, grave] The lightest punishment in Hell? ... A man wears two sandals of fire, and his brain boils from them.",
+      "captions": [
+        [0.16, "The *lightest* punishment"], [1.36, "in Hell?"], [2.72, "A man wears"],
+        [3.56, "two *sandals of fire,*"], [5.24, "and his brain"], [6.08, "*boils* from them."]
+      ],
+      "marks": {"sandals": 3.56, "boil": 6.08}
+    },
+    {
+      "id": "fire", "vo": "vo/v02.mp3", "visual": "flame70",
+      "grade": "sahih", "src": "Ṣaḥīḥ al-Bukhārī 3265",
+      "say": "[calm, measured] The fire you know is one part of seventy. Each of the other parts burns as hot as all of ours.",
+      "captions": [
+        [0.08, "The fire you know"], [1.4, "is *one part* of seventy."], [3.36, "Each of the other parts"],
+        [4.48, "burns as hot"], [5.36, "as *all of ours.*"]
+      ],
+      "marks": {"seventy": 2.32, "others": 3.36}
+    },
+    {
+      "id": "reins", "vo": "vo/v03.mp3", "visual": "reins",
+      "grade": "sahih", "src": "Ṣaḥīḥ Muslim 2842",
+      "say": "[calm, measured] On the Day of Judgement, it is dragged forward by seventy thousand reins. Each rein is pulled by seventy thousand angels.",
+      "captions": [
+        [0.08, "On the Day of Judgement,"], [1.68, "it is dragged forward"], [2.92, "by *70,000 reins.*"],
+        [5.28, "Each rein is pulled"], [6.44, "by *70,000 angels.*"]
+      ],
+      "marks": {"reins": 3.12, "angels": 6.64}
+    },
+    {
+      "id": "depth", "vo": "vo/v04.mp3", "visual": "stone",
+      "grade": "sahih", "src": "Ṣaḥīḥ Muslim 2844",
+      "say": "[calm, measured] Drop a stone from its edge, and it falls for seventy years before it reaches the bottom.",
+      "captions": [
+        [0.16, "Drop a stone"], [1.04, "from its edge,"], [2.16, "and it falls"],
+        [2.88, "for *seventy years*"], [4.32, "before it reaches the bottom."]
+      ],
+      "marks": {"drop": 0.4, "years": 3.2, "bottom": 5.4}
+    },
+    {
+      "id": "body", "vo": "vo/v05.mp3", "visual": "body",
+      "grade": "sahih", "src": "Ṣaḥīḥ Muslim 2851",
+      "say": "[calm, measured] The body is enlarged so it feels more. A molar the size of Mount Uhud. Skin, three days' journey thick.",
+      "captions": [
+        [0.08, "The body is enlarged"], [1.68, "so it *feels more.*"], [3.36, "A molar the size"],
+        [4.56, "of *Mount Uḥud.*"], [6.16, "Skin,"], [7.04, "*three days' journey* thick."]
+      ],
+      "marks": {"grow": 0.72, "uhud": 4.72, "skin": 6.16}
+    },
+    {
+      "id": "skin", "vo": "vo/v06.mp3", "visual": "skin",
+      "grade": "quran", "src": "Sūrat an-Nisāʾ 4:56",
+      "arabic": "كُلَّمَا نَضِجَتْ جُلُودُهُم بَدَّلْنَاهُمْ جُلُودًا غَيْرَهَا",
+      "say": "[calm, grave] And every time the skin burns through, Allah replaces it with new skin.",
+      "captions": [
+        [0.08, "And every time"], [1.04, "the skin *burns through,*"], [2.8, "Allah replaces it"],
+        [4.08, "with *new skin.*"]
+      ],
+      "marks": {"burn": 1.28, "renew": 3.28}
+    },
+    {
+      "id": "food", "vo": "vo/v07.mp3", "visual": "food",
+      "grade": "quran", "src": "aṣ-Ṣāffāt 37:62–66 · Muḥammad 47:15",
+      "arabic": "طَلْعُهَا كَأَنَّهُ رُءُوسُ الشَّيَاطِينِ",
+      "arabic2": "وَسُقُوا مَاءً حَمِيمًا فَقَطَّعَ أَمْعَاءَهُمْ",
+      "say": "[calm, measured] Their food is Zaqqoom, fruit like the heads of devils. Their drink is boiling water that tears the intestines apart.",
+      "captions": [
+        [0.08, "Their food is *Zaqqūm,*"], [2.24, "fruit like"], [2.96, "the *heads of devils.*"],
+        [4.8, "Their drink is"], [5.84, "*boiling water*"], [6.64, "that tears the intestines apart."]
+      ],
+      "marks": {"tree": 1.0, "drink": 4.8}
+    },
+    {
+      "id": "weak", "vo": "vo/v08.mp3", "visual": "weak", "optional": true,
+      "grade": "weak", "src": "at-Tirmidhī · Musnad Aḥmad — chains weak or disputed",
+      "say": "[thoughtful, careful] Some reports describe a mountain of fire called Sa'ood, climbed for seventy years, and then fallen from, forever. Others mention snakes with necks like camels. These chains are weak or disputed, so we don't attribute them to the Prophet, peace be upon him.",
+      "captions": [
+        [0.16, "Some reports describe"], [1.56, "a mountain of fire"], [2.8, "called *Ṣaʿūd,*"],
+        [4.0, "climbed for seventy years,"], [5.92, "then fallen from,"], [7.12, "*forever.*"],
+        [8.48, "Others mention snakes"], [9.68, "with necks like camels."], [11.76, "These chains are"],
+        [12.56, "*weak or disputed,*"], [14.0, "so we don't attribute them"], [15.28, "to the Prophet ﷺ."]
+      ],
+      "marks": {"mountain": 1.56, "fall": 5.92, "snakes": 8.48, "weak": 12.56}
+    },
+    {
+      "id": "myth", "vo": "vo/v09.mp3", "visual": "myth", "optional": true,
+      "grade": "fabricated", "src": "Ibn Bāz, fatwa: mawḍūʿ — no basis",
+      "say": "[firm] And that viral story about women hanging by their hair on the Night Journey? Scholars ruled it fabricated, with no basis at all.",
+      "captions": [
+        [0.08, "And that viral story"], [1.32, "about women hanging by their hair"], [2.84, "on the Night Journey?"],
+        [4.2, "Scholars ruled it"], [5.24, "*fabricated,*"], [6.04, "with *no basis* at all."]
+      ],
+      "marks": {"stamp": 5.24}
+    },
+    {
+      "id": "hadith", "vo": "vo/v10.mp3", "visual": "dawn",
+      "grade": "sahih", "src": "Jāmiʿ at-Tirmidhī 2572 · ṣaḥīḥ (al-Albānī)",
+      "say": "[warm, gentle] The Prophet, peace be upon him, said: whoever asks Allah for protection from the Fire three times, the Fire itself says, \"O Allah, protect him.\"",
+      "captions": [
+        [0.08, "The Prophet ﷺ said:"], [2.8, "whoever asks Allah"], [4.24, "for protection from the Fire"],
+        [5.76, "*three times,*"], [7.0, "the Fire itself says,"], [9.0, "*“O Allah, protect him.”*"]
+      ],
+      "marks": {"three": 5.76}
+    },
+    {
+      "id": "dua", "vo": "vo/v11.mp3", "visual": "dua",
+      "grade": "sahih", "src": "Jāmiʿ at-Tirmidhī 2572 · ṣaḥīḥ (al-Albānī)",
+      "arabic": "اللَّهُمَّ أَجِرْنِي مِنَ النَّارِ",
+      "say": "[warm, gentle] So say it now. ... Allaahumma ajirnee minan-naar.",
+      "captions": [[0.24, "So say it *now.*"]],
+      "marks": {"dua": 1.76}
+    }
+  ],
+  "cta": "Share this so someone else says it too.",
+  "caption": "Jahannam, sorted by evidence: Qur'an 🟢, sahih hadith 🔵, weak reports 🟡 and fabrications 🔴. Only share what's authentic. Allāhumma ajirnā min an-nār 🤲"
+}
