@@ -95,6 +95,21 @@ const SHAPES = {
     lines: (c, sh) => [-0.9, -0.35, 0.2, 0.75].map((k, i) => `<path d="M${640 + i * 40} ${960 + i * 10} C${760 + k * 80} 1060 ${700 + k * 120} 1200 ${820 + i * 30} ${1330 - i * 8}" stroke="${sh}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".5"/>`).join('')
       + `<path d="M600 1240 C520 1320 420 1250 330 1310 S180 1340 120 1300" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/>` }),
   gate: () => ({ cut: [arch(540, 300, 720, 1400)], light: arch(540, 190, 880, 1400) }),
+  door: () => ({ cut: [arch(810, 230, 830, 1400)], light: arch(810, 145, 960, 1400) }),
+  bowl: () => ({ cut: [poly([[655, 1100], ...[...Array(21)].map((_, i) => { const a = Math.PI * (1 - i / 20); return [870 + 215 * Math.cos(a) * (1 + jit(0.01)), 1100 + 160 * Math.sin(a)]; }), [1085, 1100]]),
+    poly([[800, 1252], [940, 1252], [958, 1305], [782, 1305]])],
+    light: [blob(790, 1078, 38, 26, 18), blob(870, 1066, 42, 29, 18), blob(950, 1080, 36, 25, 18)].join(' ') }),
+  nest: () => ({ light: [blob(792, 1070, 50, 64, 30, 0.01), blob(872, 1052, 54, 68, 30, 0.01), blob(948, 1074, 46, 60, 30, 0.01)].join(' '), cut: [
+    poly([[640, 1100], ...[...Array(25)].map((_, i) => { const a = Math.PI * (1 - i / 24); return [870 + 230 * Math.cos(a), 1100 + 135 * Math.sin(a) + jit(6)]; }), [1100, 1100], ...[...Array(11)].map((_, i) => [1090 - i * 42, 1100 + jit(16)])])],
+    lines: (c, sh) => [0, 1, 2, 3, 4].map((i) => `<path d="M${660 + i * 16} ${1120 + i * 22} C${780} ${1165 + i * 18} ${950} ${1090 + i * 26} ${1085 - i * 18} ${1125 + i * 20}" stroke="${sh}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/>`).join('') }),
+  rain: () => {
+    const drop = (cx, cy, r) => poly([...Array(24)].map((_, i) => { const a = (i / 24) * Math.PI * 2, sn = Math.sin(a); return [cx + r * Math.cos(a), cy + r * sn * (sn < 0 ? 2.2 : 1)]; }));
+    return { cut: [blob(770, 960, 150, 105, 36), blob(895, 925, 145, 120, 36), blob(1000, 985, 115, 90, 36), blob(880, 1010, 225, 80, 36),
+      ...[[700, 1150], [790, 1235], [880, 1140], [970, 1250], [1050, 1150], [740, 1320], [920, 1330]].map(([x, y]) => drop(x, y, 22))] };
+  },
+  moon: () => ({ cut: [[640, 940, 22], [1010, 860, 22], [1020, 1240, 16], [700, 820, 14]].map(([x, y, k]) =>
+      poly([[x, y - k * 2], [x + k * 0.5, y - k * 0.5], [x + k * 2, y], [x + k * 0.5, y + k * 0.5], [x, y + k * 2], [x - k * 0.5, y + k * 0.5], [x - k * 2, y], [x - k * 0.5, y - k * 0.5]])),
+    light: 'M900 880 A200 200 0 1 0 900 1280 A245 245 0 1 1 900 880 Z' }),
 };
 function shapeSVG(key, g) {
   if (!key) return '';
