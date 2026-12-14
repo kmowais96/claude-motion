@@ -59,7 +59,7 @@ Keep 60 px side margins; the right ~120 px sits under the like/comment/share col
 
 ## 4. Instagram / Threads / Facebook playbook
 
-What the reel is built to win (Instagram's stated top signals for Reels are watch time, likes per reach and sends per reach; saves are a strong secondary signal — treat third-party "weightings" as estimates):
+What the reel is built to win. Adam Mosseri has reportedly named watch time, likes per reach and sends per reach as the top Reels signals, with saves close behind; specific weightings come from marketing blogs, so treat them as estimates:
 
 - **Frame 0 is the hook**, already on screen, no fade-in: the first caption is visible at frame 0 and the voice starts by 0.35 s. A question plus a concrete, surprising image ("the *lightest* punishment").
 - **A number on screen every few seconds** (×70, 70,000 × 70,000, YEAR 01→70, 3×). Numbers stop the scroll and get screenshotted.
