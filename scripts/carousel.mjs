@@ -38,7 +38,7 @@ const FONTS = [
 ].join('\n');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const txt = (s) => esc(s).replace(/([\p{L}ʿ']+-[\p{L}ʿ']+)/gu, '<span style="white-space:nowrap">$1</span>').replace(/ﷺ/g, '<span class="saw">ﷺ</span>');
+const txt = (s) => esc(s).replace(/([\p{L}ʿ']+-[\p{L}ʿ']+)/gu, '<span style="white-space:nowrap">$1</span>').replace(/ﷺ/g, '<span class="saw">ﷺ</span>').replace(/(عليهما? السلام)/g, '<span class="saw" style="white-space:nowrap">$1</span>');
 
 // ---------- seeded cut-paper geometry ----------
 let seed = 1;

@@ -4,7 +4,7 @@
 6 du'as for your children. Every one is from the Qur'an. 🤲
 
 The prophets made du'a for their children before those children were born, and long after.
-Zakariyyā asked for a good child. Ibrāhīm asked that his children would pray, and stay far from idols.
+Zakariyyā عليه السلام asked for a good child. Ibrāhīm عليه السلام asked that his children would pray, and stay far from idols.
 
 One du'a a day for 6 days. Start tonight.
 
