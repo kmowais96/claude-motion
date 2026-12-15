@@ -38,7 +38,7 @@ const FONTS = [
 ].join('\n');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const txt = (s) => esc(s).replace(/ﷺ/g, '<span class="saw">ﷺ</span>');
+const txt = (s) => esc(s).replace(/([\p{L}ʿ']+-[\p{L}ʿ']+)/gu, '<span style="white-space:nowrap">$1</span>').replace(/ﷺ/g, '<span class="saw">ﷺ</span>');
 
 // ---------- seeded cut-paper geometry ----------
 let seed = 1;
@@ -153,16 +153,27 @@ const T = {
     <div style="position:absolute;right:90px;bottom:70px;font-size:34px">${txt(s.body)}</div>${handle()}`,
   method: (s) => `<div class="c">
       <h2 style="font-size:112px;line-height:.98">${txt(s.title)}</h2>
-      <div class="ar" style="font-size:54px;margin-top:46px">${esc(s.arabic)}</div>
+      ${s.arabic ? `<div class="ar" style="font-size:54px;margin-top:46px">${esc(s.arabic)}</div>` : '<div style="height:40px"></div>'}
       <p class="q" style="font-size:54px;line-height:1.18;margin-top:12px">${txt(s.quote)}</p>
       <p style="font-size:30px;margin-top:22px;opacity:.78">${txt(gradeLine(s))}</p>
+      ${s.quote2 ? `<p class="q" style="font-size:46px;line-height:1.18;margin-top:34px">${txt(s.quote2)}</p>
+      <p style="font-size:30px;margin-top:18px;opacity:.78">${txt(gradeLine({ src: s.src2, grade: s.grade2 ?? 'sahih', gradeNote: s.gradeNote2 }))}</p>` : ''}
     </div>
-    <div style="position:absolute;left:90px;bottom:150px;width:470px">
-      <p style="font-size:30px;font-weight:700;opacity:.8">Tonight</p>
+    ${s.try ? `<div style="position:absolute;left:90px;bottom:150px;width:470px">
+      <p style="font-size:30px;font-weight:700;opacity:.8">${txt(s.tryLabel ?? 'Tonight')}</p>
       <p style="font-size:44px;line-height:1.2;margin-top:6px">${txt(s.try)}</p>
+    </div>` : ''}${handle()}`,
+  table: (s) => `<div class="c">
+      <h2 style="font-size:104px;line-height:.98;max-width:880px">${txt(s.title)}</h2>
+      <div style="margin-top:70px">${s.rows.map(([a, b]) => `
+        <div style="display:flex;justify-content:space-between;align-items:baseline;padding:26px 0;border-bottom:2px solid currentColor">
+          <span style="font-size:50px">${txt(a)}</span><span class="q" style="font-size:72px;font-weight:700;line-height:1">${txt(b)}</span>
+        </div>`).join('')}</div>
+      <p style="font-size:32px;margin-top:34px;opacity:.78">${txt(s.note)}</p>
     </div>${handle()}`,
   summary: (s) => `<div class="c">
       <h2 style="font-size:116px;line-height:.98;max-width:800px">${txt(s.title)}</h2>
+      ${s.note ? `<p style="font-size:34px;margin-top:22px;opacity:.78">${txt(s.note)}</p>` : ''}
       <ol style="list-style:none;margin-top:64px">${s.items.map((a) => `
         <li style="display:flex;align-items:center;gap:34px;padding:23px 0">
           <svg width="54" height="54" viewBox="0 0 54 54"><path d="M4 6 L49 3 L51 49 L6 51Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg>
