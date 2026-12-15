@@ -7,7 +7,7 @@
 - No narration from the Sahaba or early scholars names an age for teaching Al-Fātiḥah specifically.
 - The age-7 anchor: "Command your children to pray at seven" (Abū Dāwūd 495, ḥasan ṣaḥīḥ) + "No prayer for one who does not recite the Opening of the Book" (Bukhārī 756). A child praying at 7 must know Al-Fātiḥah: an inference, not a narration.
 - ʿAmr ibn Salamah led his tribe's prayer at 6 or 7; he learned the Qur'an by listening to passing travellers (Bukhārī 4302).
-- Ibn ʿAbbās had learned the muḥkam (mufaṣṣal) surahs by 10 (Bukhārī 5035, chapter "Teaching the Qur'an to children").
+- Ibn ʿAbbās had learned the muḥkam (mufaṣṣal, Qāf/al-Ḥujurāt to an-Nās, ~90 of 604 pages, about a seventh) by 10 (Bukhārī 5035, chapter "Teaching the Qur'an to children").
 - Biographies: Sahl al-Tustarī 6–7, al-Shāfiʿī 7, al-Suyūṭī "a little over 8", Ibn Ḥajar 9 (whole Qur'an).
 - Left out on purpose: the Sahaba repeating lā ilāha illā Allah to toddlers (Ibn Abī Shaybah 3519, weak chain); Zayd ibn Thābit's 17 surahs at 11 (grading not confirmed).
 - Slide 8's timeline is our suggestion, and says so on the slide.
@@ -25,7 +25,7 @@ There's no narration that names an age for Al-Fātiḥah. But:
 
 • Prayer starts at 7, and there's no prayer without Al-Fātiḥah
 • ʿAmr ibn Salamah led his tribe's prayer at 6 or 7
-• Ibn ʿAbbās knew the last tenth of the Qur'an by 10
+• Ibn ʿAbbās knew about a seventh of the Qur'an (Qāf to an-Nās) by 10
 • Imam al-Shāfiʿī had the whole Qur'an at 7
 
 And they learned it by ear, from hearing it in prayer.
