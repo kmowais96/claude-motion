@@ -1,0 +1,134 @@
+{
+  "name": "kids-duas",
+  "brand": "Tazkiyyah Guide",
+  "handle": "@tazkiyyahguide",
+  "slides": [
+    {
+      "type": "cover",
+      "ground": "wool",
+      "shape": "seedling",
+      "title": "7 du'as for your children, straight from the Qur'an",
+      "sub": "One a day. Words the prophets used for theirs."
+    },
+    {
+      "type": "dua",
+      "ground": "pomegranate",
+      "shape": "pomegranate",
+      "day": "Day 1",
+      "title": "For good children",
+      "arabic": "رَبِّ هَبۡ لِي مِن لَّدُنكَ ذُرِّيَّةٗ طَيِّبَةً إِنَّكَ سَمِيعُ ٱلدُّعَآءِ",
+      "translit": "Rabbi hab lī min ladunka dhurriyyatan ṭayyibah, innaka samīʿu-d-duʿāʾ.",
+      "translation": "“My Lord, grant me from Yourself a good offspring. Indeed, You are the Hearer of supplication.”",
+      "who": "Prophet Zakariyyā",
+      "src": "Āl ʿImrān 3:38",
+      "narrow": true
+    },
+    {
+      "type": "dua",
+      "ground": "night",
+      "shape": "moon",
+      "day": "Day 2",
+      "title": "For their protection",
+      "arabic": "وَإِنِّيٓ أُعِيذُهَا بِكَ وَذُرِّيَّتَهَا مِنَ ٱلشَّيۡطَٰنِ ٱلرَّجِيمِ",
+      "translit": "Wa innī uʿīdhuhā bika wa dhurriyyatahā mina-sh-shayṭāni-r-rajīm.",
+      "translation": "“I seek refuge for her in You, and for her descendants, from Satan, the expelled.”",
+      "who": "The mother of Maryam, over her newborn",
+      "src": "Āl ʿImrān 3:36",
+      "narrow": true
+    },
+    {
+      "type": "dua",
+      "ground": "palm",
+      "shape": "door",
+      "day": "Day 3",
+      "title": "For their prayer",
+      "arabic": "رَبِّ ٱجۡعَلۡنِي مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلۡ دُعَآءِ",
+      "translit": "Rabbi-jʿalnī muqīma-ṣ-ṣalāti wa min dhurriyyatī, rabbanā wa taqabbal duʿāʾ.",
+      "translation": "“My Lord, make me an establisher of prayer, and from my descendants. Our Lord, accept my supplication.”",
+      "who": "Prophet Ibrāhīm",
+      "src": "Ibrāhīm 14:40",
+      "narrow": true
+    },
+    {
+      "type": "dua",
+      "ground": "olive",
+      "shape": "rain",
+      "day": "Day 4",
+      "title": "For their Islam",
+      "arabic": "رَبَّنَا وَٱجۡعَلۡنَا مُسۡلِمَيۡنِ لَكَ وَمِن ذُرِّيَّتِنَآ أُمَّةٗ مُّسۡلِمَةٗ لَّكَ",
+      "translit": "Rabbanā wa-jʿalnā muslimayni laka wa min dhurriyyatinā ummatan muslimatan lak.",
+      "translation": "“Our Lord, make us Muslims to You, and from our descendants a Muslim nation to You.”",
+      "who": "Ibrāhīm and Ismāʿīl, building the Kaʿbah",
+      "src": "al-Baqarah 2:128",
+      "narrow": true
+    },
+    {
+      "type": "dua",
+      "ground": "date",
+      "shape": "bowl",
+      "day": "Day 5",
+      "title": "For their tawḥīd",
+      "arabic": "وَٱجۡنُبۡنِي وَبَنِيَّ أَن نَّعۡبُدَ ٱلۡأَصۡنَامَ",
+      "translit": "Wa-jnubnī wa baniyya an naʿbuda-l-aṣnām.",
+      "translation": "“Keep me and my sons away from worshipping idols.”",
+      "who": "Prophet Ibrāhīm",
+      "src": "Ibrāhīm 14:35",
+      "narrow": true
+    },
+    {
+      "type": "dua",
+      "ground": "paper",
+      "shape": "nest",
+      "day": "Day 6",
+      "title": "For their righteousness",
+      "arabic": "وَأَصۡلِحۡ لِي فِي ذُرِّيَّتِيٓ إِنِّي تُبۡتُ إِلَيۡكَ وَإِنِّي مِنَ ٱلۡمُسۡلِمِينَ",
+      "translit": "Wa aṣliḥ lī fī dhurriyyatī, innī tubtu ilayka wa innī mina-l-muslimīn.",
+      "translation": "“Make righteous for me my offspring. I have repented to You, and I am of the Muslims.”",
+      "who": "The believer who reaches forty",
+      "src": "al-Aḥqāf 46:15",
+      "narrow": true
+    },
+    {
+      "type": "dua",
+      "ground": "wool",
+      "shape": "yarn",
+      "day": "Day 7",
+      "title": "For the coolness of your eyes",
+      "arabic": "رَبَّنَا هَبۡ لَنَا مِنۡ أَزۡوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعۡيُنٖ وَٱجۡعَلۡنَا لِلۡمُتَّقِينَ إِمَامًا",
+      "translit": "Rabbanā hab lanā min azwājinā wa dhurriyyātinā qurrata aʿyunin wa-jʿalnā lil-muttaqīna imāmā.",
+      "translation": "“Our Lord, grant us from our spouses and offspring comfort to our eyes, and make us an example for the righteous.”",
+      "who": "The servants of the Most Merciful",
+      "src": "al-Furqān 25:74",
+      "arSize": 56,
+      "narrow": true
+    },
+    {
+      "type": "dua",
+      "ground": "pomegranate",
+      "shape": "footprints",
+      "day": "Bonus",
+      "title": "Teach them this one, for you",
+      "arabic": "رَّبِّ ٱرۡحَمۡهُمَا كَمَا رَبَّيَانِي صَغِيرٗا",
+      "translit": "Rabbi-rḥamhumā kamā rabbayānī ṣaghīrā.",
+      "translation": "“My Lord, have mercy upon them as they brought me up when I was small.”",
+      "who": "Allah's command to children",
+      "src": "al-Isrāʾ 17:24",
+      "narrow": true
+    },
+    {
+      "type": "summary",
+      "ground": "palm",
+      "title": "Save it. Day 1 is tonight.",
+      "note": "Send it to a parent who makes du'a for their kids.",
+      "items": [
+        "Good children",
+        "Protection",
+        "Prayer",
+        "Islam",
+        "Tawḥīd",
+        "Righteousness",
+        "Coolness of the eyes"
+      ]
+    }
+  ]
+}

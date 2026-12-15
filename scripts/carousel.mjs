@@ -163,6 +163,14 @@ const T = {
       <p style="font-size:30px;font-weight:700;opacity:.8">${txt(s.tryLabel ?? 'Tonight')}</p>
       <p style="font-size:44px;line-height:1.2;margin-top:6px">${txt(s.try)}</p>
     </div>` : ''}${handle()}`,
+  dua: (s) => `<div class="c">
+      <p style="font-size:36px;font-weight:700;opacity:.8">${txt(s.day)}</p>
+      <h2 style="font-size:100px;line-height:.98;margin-top:8px">${txt(s.title)}</h2>
+      <div class="ar" style="font-size:${s.arSize ?? 64}px;line-height:1.75;margin-top:40px">${esc(s.arabic)}</div>
+      <p class="q" style="font-size:38px;line-height:1.25;margin-top:16px;opacity:.85">${txt(s.translit)}</p>
+      <p style="font-size:40px;line-height:1.28;margin-top:22px;max-width:${s.narrow ? 640 : 900}px">${txt(s.translation)}</p>
+      <p style="font-size:30px;margin-top:20px;opacity:.78">${txt(s.who)}, ${txt(s.src)}</p>
+    </div>${handle()}`,
   table: (s) => `<div class="c">
       <h2 style="font-size:104px;line-height:.98;max-width:880px">${txt(s.title)}</h2>
       <div style="margin-top:70px">${s.rows.map(([a, b]) => `
