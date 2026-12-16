@@ -7,3 +7,8 @@ __pycache__/
 .env
 drafts/
 sims/dist/
+
+# elephant short: derived audio (rebuilt from voice mp3s + sfx/cues/elephant.py)
+public/voice-proc.wav
+public/elephant-sfx.wav
+public/elephant.wav
