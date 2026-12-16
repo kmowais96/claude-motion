@@ -48,7 +48,14 @@ for (const name of names) {
     logLevel: 'warning',
   });
   const js = res.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
-  const css = fs.existsSync(path.join(dir, 'style.css')) ? fs.readFileSync(path.join(dir, 'style.css'), 'utf8') : '';
+  let css = fs.existsSync(path.join(dir, 'style.css')) ? fs.readFileSync(path.join(dir, 'style.css'), 'utf8') : '';
+  // optional extra fonts: <sim>/fonts.json = [{family, file (under node_modules), weight, style}]
+  if (fs.existsSync(path.join(dir, 'fonts.json'))) {
+    for (const f of JSON.parse(fs.readFileSync(path.join(dir, 'fonts.json'), 'utf8'))) {
+      const b64 = fs.readFileSync(path.join(ROOT, 'node_modules', f.file)).toString('base64');
+      css = `@font-face{font-family:'${f.family}';font-weight:${f.weight};font-style:${f.style};font-display:block;src:url(data:font/woff2;base64,${b64}) format('woff2');}\n` + css;
+    }
+  }
   const html = `<!doctype html>
 <html lang="en">
 <head>
