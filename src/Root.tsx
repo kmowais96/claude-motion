@@ -5,6 +5,8 @@ import {EffortVideo} from './EffortVideo';
 import {ElephantVideo} from './elephant/ElephantVideo';
 import {EFPS, EH, ETL, EW} from './elephant/lib';
 import {FPS, H, TL, W} from './lib';
+import {OakVideo} from './oak/OakVideo';
+import {OFPS, OH, OTL, OW} from './oak/lib';
 
 export const Root: React.FC = () => (
   <>
@@ -23,6 +25,14 @@ export const Root: React.FC = () => (
       fps={EFPS}
       width={EW}
       height={EH}
+    />
+    <Composition
+      id="OakStory"
+      component={OakVideo}
+      durationInFrames={Math.round(OTL.duration * OFPS)}
+      fps={OFPS}
+      width={OW}
+      height={OH}
     />
     <Still id="ArticleCover" component={ArticleCover} width={2000} height={800} />
   </>
