@@ -14,7 +14,7 @@ Revision 2, the director's cut: "It is not moving frames fast enough and no move
 
 - **Cold open**: 12.85 s of the story's payoff ("This is my Rabb…") over fast cuts, then a title slam, then the story from the start.
 - **A cut every ~3 s** (137 cuts): each illustration is split at word boundaries into wide, punch-in, pan and extreme framings around a focal point. New images whip in with motion blur and a flash.
-- **Seven AI-animated hero shots** (Canva, Seedance, 10 s each): the great oak, the tall ship, the storm, the crow's nest, the ice, the wasp at the bud, the leaves wrapping the egg. They replace their stills; `clips.json` lists them.
+- **Ten AI-animated hero shots** (Canva). Seven are Seedance, 10 s each: the great oak, the tall ship, the storm, the crow's nest, the ice, the wasp at the bud, the leaves wrapping the egg. Three are H3 Max, 5 s each: the gall dropping, the larva inside it, the fly flying off. They replace their stills. `clips.json` gives each clip's usable length: the tall ship uses only its first 6 s, because a flag appears after that. A cut longer than its clip slows the clip down to fit.
 - **Atmosphere per beat**: rain and lightning with camera shake in the storm, sea spray, snow, falling leaves, dust and sparkle.
 - **Typography**: three-word caption chunks with the spoken word popping in amber; ~30 keyword stamps ("200 FT TALL", "THE TERMINAL BUD"); five chapter cards and a progress bar; a full-screen "This is my Rabb."
 - **Sound design**: no music. Sea, wind, thunder and forest beds, whooshes on cuts, hits on stamps ([`sfx/cues/oak.py`](../../sfx/cues/oak.py)), sitting 3 dB under the voice.

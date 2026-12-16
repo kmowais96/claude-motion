@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {AbsoluteFill, Img, OffthreadVideo, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, Sequence, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
 import {Grain} from '../components/primitives';
 import {clamp01, easeIn, easeInOut, easeOut, lerp, prog, rand, sp} from '../lib';
 import {OC, OF, OFPS, OTL, OWORDS} from './lib';
@@ -44,25 +44,29 @@ const Plate: React.FC<{c: Cut; next: number; t: number; enter: boolean; idx: num
   const clipLen = CLIPS[String(im)];
   // a video plate is softer than the stills, so it is never pushed past a medium framing
   const f = frame(clipLen ? Math.min(kind, 2) : kind, k, fx, fy, dir);
-  const s = clipLen ? Math.min(f.s, 1.22) : f.s;
+  const s = clipLen ? clamp01((f.s - 1.12) / 0.1) * 0.1 + 1.12 : f.s;
+  // video plates lean toward the focus too, which keeps the clip's top edge (masthead, sky) trimmed
+  const y = clipLen ? f.y + (0.5 - fy) * 30 : f.y;
+  // a cut longer than its clip slows the clip down to fit instead of freezing on the last frame
+  const len = next - start;
+  const rate = clipLen && len > clipLen - 0.1 ? (clipLen - 0.1) / len : 1;
+  const off = clipLen && rate === 1 ? (inPt as number) % Math.max(0.01, clipLen - len) : 0;
   // whip in from the side on a new illustration, hard cut inside one
   const w = enter ? 1 - prog(t, start, start + 0.22, easeOut) : 0;
   const style: React.CSSProperties = {
     width: '100%',
     height: '100%',
     objectFit: 'cover',
-    transform: `translate(${f.x + dir * w * 18}%, ${f.y}%) scale(${s})`,
+    transform: `translate(${f.x + dir * w * 18}%, ${y}%) scale(${s})`,
     filter: w > 0.02 ? `blur(${w * 18}px)` : undefined,
   };
   return (
     <AbsoluteFill>
       {clipLen ? (
-        <OffthreadVideo
-          muted
-          src={staticFile(`oak/clip${pad(im)}.mp4`)}
-          startFrom={Math.round(((inPt as number) % Math.max(1, clipLen - (next - start))) * OFPS)}
-          style={style}
-        />
+        // the Sequence makes the clip's time start at the cut, not at frame 0 of the film
+        <Sequence from={Math.round(start * OFPS)} layout="none">
+          <OffthreadVideo muted src={staticFile(`oak/clip${pad(im)}.mp4`)} startFrom={Math.round(off * OFPS)} playbackRate={rate} style={style} />
+        </Sequence>
       ) : (
         <Img src={staticFile(`oak/shot${pad(im)}.jpg`)} style={style} />
       )}
