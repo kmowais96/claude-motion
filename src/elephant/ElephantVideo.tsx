@@ -5,7 +5,7 @@ import {clamp01, easeIn, easeInOut, easeOut, lerp, prog, sp} from '../lib';
 import {Rosette} from './parts';
 import {EC, EF, EFPS, ETL, WORDS} from './lib';
 
-const {all, q, fin, shots, stamps, rules} = ETL;
+const {open, r1, all, q, fin, shots, stamps, rules} = ETL;
 const SHOT_END = [...shots.slice(1), ETL.duration + 1];
 
 const useElephantFonts = () => {
@@ -73,7 +73,7 @@ const Stamps: React.FC<{t: number; f: number}> = ({t, f}) => (
       const start = a as number;
       const next = i + 1 < stamps.length ? (stamps[i + 1][0] as number) : fin.gold;
       const cut = SHOT_END[shots.findIndex((x, j) => start >= x && start < SHOT_END[j])];
-      const end = Math.min(next - 0.1, cut - 0.15, start + (i === stamps.length - 1 ? 9 : 4.2));
+      const end = Math.min(next - 0.1, cut - 0.15, start < open.title ? open.title - 0.1 : Infinity, start + (i === stamps.length - 1 ? 9 : 4.2));
       if (t < start || t > end + 0.35) return null;
       const s = sp(f, start, {damping: hero ? 9 : 12, stiffness: 220, mass: 0.7}, EFPS);
       const out = prog(t, end, end + 0.3, easeIn);
@@ -133,7 +133,7 @@ const Checklist: React.FC<{t: number; f: number}> = ({t, f}) => {
 
 /** Vibration rings under the foot while "those feet listen". */
 const Ripples: React.FC<{t: number}> = ({t}) => {
-  const vis = prog(t, 14.6, 15.2, easeOut) * (1 - prog(t, shots[2] - 0.3, shots[2], easeIn));
+  const vis = prog(t, r1.listen, r1.listen + 0.6, easeOut) * (1 - prog(t, shots[2] - 0.3, shots[2], easeIn));
   if (vis <= 0) return null;
   return (
     <svg width={1080} height={1920} style={{position: 'absolute'}}>
@@ -172,6 +172,24 @@ const Captions: React.FC<{t: number}> = ({t}) => {
         </span>
       ))}
     </div>
+  );
+};
+
+/** Opening: the surah named after the elephant. */
+const OpenTitle: React.FC<{t: number}> = ({t}) => {
+  const a = prog(t, open.title, open.title + 0.7, easeOut) * (1 - prog(t, open.cut - 0.5, open.cut - 0.1, easeIn));
+  if (a <= 0) return null;
+  const m = prog(t, open.meaning, open.meaning + 0.6, easeOut);
+  return (
+    <AbsoluteFill>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 150, textAlign: 'center', direction: 'rtl', fontFamily: EF.arabic, fontWeight: 700, fontSize: 170, lineHeight: 1.5, color: EC.goldHi, opacity: a, transform: `translateY(${(1 - a) * 30}px)`, ...outline(10), filter: 'drop-shadow(0 6px 20px rgba(0,0,0,0.45))'}}>
+        سُورَةُ ٱلْفِيل
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center', opacity: m * a, transform: `translateY(${(1 - m) * 20}px)`}}>
+        <div style={{fontFamily: EF.sans, fontWeight: 900, fontSize: 78, color: '#fff', ...outline(12)}}>THE ELEPHANT</div>
+        <div style={{display: 'inline-block', marginTop: 16, padding: '10px 26px', borderRadius: 40, background: 'rgba(20,12,6,0.82)', border: `3px solid ${EC.goldHi}`, fontFamily: EF.mono, fontWeight: 600, fontSize: 32, letterSpacing: '0.24em', color: EC.goldHi}}>QURAN · CHAPTER 105</div>
+      </div>
+    </AbsoluteFill>
   );
 };
 
@@ -221,6 +239,7 @@ export const ElephantVideo: React.FC = () => {
       <Ripples t={t} />
       <RulePill t={t} />
       <Stamps t={t} f={f} />
+      <OpenTitle t={t} />
       <Checklist t={t} f={f} />
       <Finale t={t} />
       <Captions t={t} />

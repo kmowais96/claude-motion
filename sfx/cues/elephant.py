@@ -51,12 +51,15 @@ def score(mix, tl):
         mix.put(a + 0.06, click(1700), 0.18)
 
     # feet listen: ground rumble
-    mix.put(14.5, rumble(3.4), 0.9)
+    mix.put(tl["r1"]["rumble"], rumble(3.4), 0.9)
 
     # water in the skin cracks: drips
     for k in range(7):
-        t = 37.5 + k * 0.32 + random.uniform(-0.05, 0.05)
+        t = tl["r3"]["drips"] + k * 0.32 + random.uniform(-0.05, 0.05)
         mix.put(t, pop(2600 - k * 120, 900, dur=0.09), 0.14, random.uniform(-0.6, 0.6))
+
+    # opening title: a soft swell under the surah name
+    mix.put(tl["open"]["title"] - 0.3, whoosh(1.4, 160, 1200, peak=0.7, q=0.6), 0.16)
 
     # checklist ticks
     for i, t in enumerate(tl["all"]["ticks"]):
