@@ -1,0 +1,345 @@
+{
+ "duration": 446.85,
+ "main": 15.45,
+ "title": 12.85,
+ "flashes": [
+  155,
+  159.3,
+  170.6,
+  179.8,
+  186.4,
+  193.6
+ ],
+ "shots": [
+  {
+   "t": 0,
+   "end": 12.85,
+   "set": "forest",
+   "shot": "hookPush"
+  },
+  {
+   "t": 12.85,
+   "end": 15.45,
+   "set": "black",
+   "shot": "title"
+  },
+  {
+   "t": 15.45,
+   "end": 28.5,
+   "set": "night",
+   "shot": "tiltDown"
+  },
+  {
+   "t": 28.5,
+   "end": 33.6,
+   "set": "dew",
+   "shot": "macro"
+  },
+  {
+   "t": 33.6,
+   "end": 43.8,
+   "set": "land",
+   "shot": "hikers"
+  },
+  {
+   "t": 43.8,
+   "end": 52.5,
+   "set": "land",
+   "shot": "flyover"
+  },
+  {
+   "t": 52.5,
+   "end": 59.2,
+   "set": "land",
+   "shot": "summit"
+  },
+  {
+   "t": 59.2,
+   "end": 66.2,
+   "set": "land",
+   "shot": "drive"
+  },
+  {
+   "t": 66.2,
+   "end": 73.8,
+   "set": "oak",
+   "shot": "craneUp"
+  },
+  {
+   "t": 73.8,
+   "end": 79.9,
+   "set": "forest",
+   "shot": "redwoods"
+  },
+  {
+   "t": 79.9,
+   "end": 86,
+   "set": "sea",
+   "shot": "fleet"
+  },
+  {
+   "t": 86,
+   "end": 90.4,
+   "set": "sea",
+   "shot": "dhowsLow"
+  },
+  {
+   "t": 90.4,
+   "end": 95.6,
+   "set": "sea",
+   "shot": "dhowsWide"
+  },
+  {
+   "t": 95.6,
+   "end": 102,
+   "set": "sea",
+   "shot": "vikings"
+  },
+  {
+   "t": 102,
+   "end": 110,
+   "set": "sea",
+   "shot": "galleons"
+  },
+  {
+   "t": 110,
+   "end": 116.7,
+   "set": "yard",
+   "shot": "ribs"
+  },
+  {
+   "t": 116.7,
+   "end": 123.8,
+   "set": "sea",
+   "shot": "crossing"
+  },
+  {
+   "t": 123.8,
+   "end": 130,
+   "set": "sea",
+   "shot": "coastDhow"
+  },
+  {
+   "t": 130,
+   "end": 136.2,
+   "set": "sea",
+   "shot": "coastViking"
+  },
+  {
+   "t": 136.2,
+   "end": 144.5,
+   "set": "sea",
+   "shot": "tallArc"
+  },
+  {
+   "t": 144.5,
+   "end": 152.5,
+   "set": "sea",
+   "shot": "tallLow"
+  },
+  {
+   "t": 152.5,
+   "end": 161.1,
+   "set": "storm",
+   "shot": "mastClimb"
+  },
+  {
+   "t": 161.1,
+   "end": 168.9,
+   "set": "rough",
+   "shot": "smallBoat"
+  },
+  {
+   "t": 168.9,
+   "end": 176.6,
+   "set": "storm",
+   "shot": "toNest"
+  },
+  {
+   "t": 176.6,
+   "end": 183.9,
+   "set": "storm",
+   "shot": "nestPOV"
+  },
+  {
+   "t": 183.9,
+   "end": 190.2,
+   "set": "storm",
+   "shot": "nestWide"
+  },
+  {
+   "t": 190.2,
+   "end": 196,
+   "set": "storm",
+   "shot": "lookout"
+  },
+  {
+   "t": 196,
+   "end": 204.3,
+   "set": "ice",
+   "shot": "icy"
+  },
+  {
+   "t": 204.3,
+   "end": 214.4,
+   "set": "forest",
+   "shot": "enter"
+  },
+  {
+   "t": 214.4,
+   "end": 220.6,
+   "set": "forest",
+   "shot": "bareGround"
+  },
+  {
+   "t": 220.6,
+   "end": 229.2,
+   "set": "forest",
+   "shot": "galls"
+  },
+  {
+   "t": 229.2,
+   "end": 239,
+   "set": "forest",
+   "shot": "gallsRise"
+  },
+  {
+   "t": 239,
+   "end": 249,
+   "set": "forest",
+   "shot": "trunk"
+  },
+  {
+   "t": 249,
+   "end": 256.9,
+   "set": "gall",
+   "shot": "turn"
+  },
+  {
+   "t": 256.9,
+   "end": 266.2,
+   "set": "forest",
+   "shot": "friends"
+  },
+  {
+   "t": 266.2,
+   "end": 275,
+   "set": "forest",
+   "shot": "canopy"
+  },
+  {
+   "t": 275,
+   "end": 284.6,
+   "set": "forest",
+   "shot": "friends2"
+  },
+  {
+   "t": 284.6,
+   "end": 295.8,
+   "set": "gall",
+   "shot": "open"
+  },
+  {
+   "t": 295.8,
+   "end": 304.2,
+   "set": "bud",
+   "shot": "waspBeam"
+  },
+  {
+   "t": 304.2,
+   "end": 312.3,
+   "set": "bud",
+   "shot": "waspRise"
+  },
+  {
+   "t": 312.3,
+   "end": 320.1,
+   "set": "bud",
+   "shot": "bud"
+  },
+  {
+   "t": 320.1,
+   "end": 329.3,
+   "set": "oak",
+   "shot": "crown"
+  },
+  {
+   "t": 329.3,
+   "end": 338.2,
+   "set": "bud",
+   "shot": "land"
+  },
+  {
+   "t": 338.2,
+   "end": 348.8,
+   "set": "bud",
+   "shot": "wrap"
+  },
+  {
+   "t": 348.8,
+   "end": 356.2,
+   "set": "bud",
+   "shot": "wrap2"
+  },
+  {
+   "t": 356.2,
+   "end": 365.8,
+   "set": "bud",
+   "shot": "drop"
+  },
+  {
+   "t": 365.8,
+   "end": 372.9,
+   "set": "forest",
+   "shot": "landing"
+  },
+  {
+   "t": 372.9,
+   "end": 381.1,
+   "set": "gall",
+   "shot": "inside"
+  },
+  {
+   "t": 381.1,
+   "end": 388.6,
+   "set": "gall",
+   "shot": "eat"
+  },
+  {
+   "t": 388.6,
+   "end": 396.8,
+   "set": "gall",
+   "shot": "emerge"
+  },
+  {
+   "t": 396.8,
+   "end": 409.4,
+   "set": "forest",
+   "shot": "alone"
+  },
+  {
+   "t": 409.4,
+   "end": 416.2,
+   "set": "oak",
+   "shot": "waspScale"
+  },
+  {
+   "t": 416.2,
+   "end": 423.2,
+   "set": "oak",
+   "shot": "pullBack"
+  },
+  {
+   "t": 423.2,
+   "end": 434.1,
+   "set": "oak",
+   "shot": "dayArc"
+  },
+  {
+   "t": 434.1,
+   "end": 446.85,
+   "set": "land",
+   "shot": "sunrise"
+  }
+ ]
+}
