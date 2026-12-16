@@ -67,7 +67,7 @@ const Captions: React.FC<{t: number}> = ({t}) => {
   const k = prog(t, c.start, c.start + 0.18, easeOut) * (1 - prog(t, c.end - 0.12, c.end, easeIn));
   return (
     <div style={{position: 'absolute', left: 160, right: 160, bottom: 82, textAlign: 'center', opacity: k, transform: `translateY(${(1 - k) * 8}px)`}}>
-      <span style={{fontFamily: OF.sans, fontWeight: 600, fontSize: 50, lineHeight: 1.3, color: OC.cream, textShadow: '0 2px 4px rgba(0,0,0,0.85), 0 0 26px rgba(0,0,0,0.6)'}}>
+      <span style={{fontFamily: OF.sans, fontWeight: 600, fontSize: 54, lineHeight: 1.3, color: OC.cream, textShadow: '0 2px 4px rgba(0,0,0,0.85), 0 0 26px rgba(0,0,0,0.6)'}}>
         {c.words.map((w, i) => (
           <span key={i} style={{color: t >= w.start - 0.03 && t < w.end + 0.1 ? OC.amber : OC.cream}}>
             {w.text}
@@ -95,11 +95,12 @@ const Title: React.FC<{t: number}> = ({t}) => {
   const c = prog(t, open.credit, open.credit + 1.2, easeOut);
   return (
     <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', opacity: a}}>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 60% 55% at 50% 46%, rgba(8,5,2,0.72) 0%, rgba(8,5,2,0.45) 55%, rgba(8,5,2,0) 100%)'}} />
       <div style={{textAlign: 'center', transform: `translateY(${(1 - a) * 18 - 70}px)`}}>
         <div style={{fontFamily: OF.serif, fontSize: 150, lineHeight: 1, color: OC.cream, textShadow: '0 4px 40px rgba(0,0,0,0.7)'}}>
           The Oak <span style={{fontStyle: 'italic', color: OC.amber}}>and the Fly</span>
         </div>
-        <div style={{marginTop: 34, opacity: c, fontFamily: OF.mono, fontWeight: 600, fontSize: 24, letterSpacing: '0.3em', color: OC.cream, textShadow: '0 2px 14px rgba(0,0,0,0.9)'}}>
+        <div style={{marginTop: 34, opacity: c, fontFamily: OF.mono, fontWeight: 600, fontSize: 28, letterSpacing: '0.3em', color: OC.cream, textShadow: '0 2px 14px rgba(0,0,0,0.9)'}}>
           SHAIKH MIRZA YAWAR BAIG
         </div>
         <div style={{marginTop: 12, opacity: c, fontFamily: OF.serif, fontStyle: 'italic', fontSize: 34, color: OC.creamDim, textShadow: '0 2px 14px rgba(0,0,0,0.9)'}}>
@@ -117,15 +118,16 @@ const Finale: React.FC<{t: number}> = ({t}) => {
   const cr = prog(t, fin.credit, fin.credit + 1, easeOut);
   return (
     <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
-      <AbsoluteFill style={{background: `rgba(10,7,4,${0.45 * a})`}} />
+      <AbsoluteFill style={{background: `rgba(10,7,4,${0.3 * a})`}} />
+      <AbsoluteFill style={{opacity: a, background: 'radial-gradient(ellipse 60% 55% at 50% 46%, rgba(8,5,2,0.72) 0%, rgba(8,5,2,0.45) 55%, rgba(8,5,2,0) 100%)'}} />
       <div style={{textAlign: 'center', transform: 'translateY(-20px)'}}>
         <div style={{fontFamily: OF.serif, fontSize: 96, lineHeight: 1.1, color: OC.cream, opacity: a, transform: `translateY(${(1 - a) * 20}px)`, textShadow: '0 4px 30px rgba(0,0,0,0.6)'}}>
           Recognise <span style={{fontStyle: 'italic', color: OC.amber}}>Allah</span> in His creation.
         </div>
-        <div style={{direction: 'rtl', marginTop: 30, fontFamily: OF.arabic, fontWeight: 700, fontSize: 104, lineHeight: 1.5, color: OC.amber, opacity: ar, transform: `translateY(${(1 - ar) * 16}px)`, textShadow: '0 4px 30px rgba(0,0,0,0.6)'}}>
+        <div style={{direction: 'rtl', marginTop: 44, fontFamily: OF.arabic, fontWeight: 700, fontSize: 104, lineHeight: 1.5, color: OC.amber, opacity: ar, transform: `translateY(${(1 - ar) * 16}px)`, textShadow: '0 4px 30px rgba(0,0,0,0.6)'}}>
           سُبْحَانَ ٱللَّٰهِ
         </div>
-        <div style={{marginTop: 26, opacity: cr, fontFamily: OF.mono, fontWeight: 600, fontSize: 22, letterSpacing: '0.3em', color: OC.creamDim}}>
+        <div style={{marginTop: 40, opacity: cr, fontFamily: OF.mono, fontWeight: 600, fontSize: 26, letterSpacing: '0.3em', color: OC.creamDim}}>
           SHAIKH MIRZA YAWAR BAIG · 10 LESSONS FROM MY LIFE
         </div>
       </div>
