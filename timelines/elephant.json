@@ -1,0 +1,183 @@
+{
+ "fps": 30,
+ "duration": 70,
+ "words": "public/elephant-words.json",
+ "intro": {
+  "title": 0.1,
+  "draw": 1.7,
+  "drawEnd": 4.4,
+  "tonnes": 3.5
+ },
+ "r1": {
+  "card": 4.96,
+  "detail": 8.9,
+  "cushion": 11.1,
+  "listen": 14.6,
+  "rumble": 16.6,
+  "exit": 18.2
+ },
+ "r2": {
+  "card": 18.58,
+  "branch": 21.1,
+  "leaf": 23.0,
+  "trunk": 24.3,
+  "bone": 25.3,
+  "muscles": 26.56,
+  "exit": 29.3
+ },
+ "r3": {
+  "card": 29.58,
+  "sun": 33.7,
+  "detail": 35.0,
+  "water": 38.3,
+  "cool": 39.6,
+  "exit": 40.3
+ },
+ "r4": {
+  "card": 40.54,
+  "scent": 44.7,
+  "memory": 48.3,
+  "exit": 50.75
+ },
+ "all": {
+  "ticks": [
+   51.2,
+   51.6,
+   52.0,
+   52.4
+  ],
+  "together": 52.9
+ },
+ "q": {
+  "ask": 55.4,
+  "exit": 58.0
+ },
+ "fin": {
+  "gold": 58.3,
+  "ayah": 59.6,
+  "line2": 62.2,
+  "cite": 65.3,
+  "subhan": 66.4
+ },
+ "shots": [
+  0,
+  8.9,
+  18.58,
+  24.3,
+  29.58,
+  35.0,
+  40.54,
+  48.3,
+  50.94,
+  58.3
+ ],
+ "stamps": [
+  [
+   0.15,
+   "DESIGN BRIEF",
+   0
+  ],
+  [
+   3.5,
+   "6 TONNES",
+   1
+  ],
+  [
+   9.4,
+   "ON TIPTOE",
+   0
+  ],
+  [
+   11.3,
+   "FAT CUSHION",
+   1
+  ],
+  [
+   14.6,
+   "FEET THAT|LISTEN",
+   1
+  ],
+  [
+   21.1,
+   "PULL A BRANCH",
+   0
+  ],
+  [
+   23.0,
+   "PICK ONE LEAF",
+   1
+  ],
+  [
+   25.3,
+   "0 BONES",
+   1
+  ],
+  [
+   26.56,
+   "TENS OF THOUSANDS|OF MUSCLES",
+   0
+  ],
+  [
+   30.7,
+   "NO SWEAT|GLANDS",
+   0
+  ],
+  [
+   33.7,
+   "AFRICAN SUN",
+   1
+  ],
+  [
+   37.5,
+   "CRACKS HOLD|WATER",
+   1
+  ],
+  [
+   39.6,
+   "COOLED",
+   0
+  ],
+  [
+   41.66,
+   "NO MAP",
+   0
+  ],
+  [
+   45.1,
+   "MOST SMELL|GENES",
+   1
+  ],
+  [
+   48.5,
+   "DECADES|OF MEMORY",
+   1
+  ],
+  [
+   55.4,
+   "COULD ANYONE|DRAW THIS?",
+   1
+  ]
+ ],
+ "rules": [
+  [
+   4.96,
+   18.3,
+   "RULE 1 \u00b7 SILENT STEPS"
+  ],
+  [
+   18.58,
+   29.3,
+   "RULE 2 \u00b7 ONE TOOL"
+  ],
+  [
+   29.58,
+   40.3,
+   "RULE 3 \u00b7 KEEP COOL"
+  ],
+  [
+   40.54,
+   50.75,
+   "RULE 4 \u00b7 FIND WATER"
+  ]
+ ]
+}
