@@ -1,0 +1,18 @@
+#gl { width: 100vw; height: 100vh; display: block; }
+.of-cap, .of-urdu { position: fixed; left: 0; right: 0; bottom: 7%; text-align: center; opacity: 0; pointer-events: none; }
+.of-cap span { display: inline-block; max-width: 74vw; font: 500 2.25vw/1.35 Inter, sans-serif; color: #f6eedc; padding: 0.35em 0.8em; border-radius: 0.5em; background: rgba(12, 10, 8, 0.38); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7); }
+.of-urdu span { font: italic 400 2.6vw/1 'Instrument Serif', serif; color: #f6eedc; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9); }
+.of-title, .of-rabb, .of-fin { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; pointer-events: none; }
+.of-title { background: #120d08; }
+.of-title .t1 { font: 400 9vw/0.95 'Instrument Serif', serif; color: #f6eedc; letter-spacing: 0.01em; }
+.of-title .t2 { font: italic 400 6.4vw/1.05 'Instrument Serif', serif; color: #f2c46d; }
+.of-title .t3, .of-fin .f3 { margin-top: 2.2vw; font: 600 1.15vw/1 Inter, sans-serif; letter-spacing: 0.32em; text-transform: uppercase; color: rgba(246, 238, 220, 0.62); }
+.of-rabb { background: radial-gradient(ellipse at center, rgba(10, 7, 4, 0.55), rgba(10, 7, 4, 0.2) 70%); }
+.of-rabb div { font: 400 8vw/1 'Instrument Serif', serif; color: #f6eedc; text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6); }
+.of-rabb em, .of-fin em { color: #f2c46d; }
+.of-fin { background: rgba(10, 7, 4, 0.45); }
+.of-fin .f1 { font: 400 5.2vw/1.1 'Instrument Serif', serif; color: #f6eedc; text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6); }
+.of-fin .f2 { margin-top: 1.8vw; direction: rtl; font: 700 5.4vw/1.5 Amiri, serif; color: #f2c46d; }
+.of-chap { position: fixed; left: 5vw; top: 6vh; opacity: 0; pointer-events: none; display: flex; align-items: baseline; gap: 1vw; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6); }
+.of-chap .n { font: italic 400 2.6vw/1 'Instrument Serif', serif; color: #f2c46d; }
+.of-chap .w { font: 600 1.05vw/1 Inter, sans-serif; letter-spacing: 0.34em; text-transform: uppercase; color: #f6eedc; }

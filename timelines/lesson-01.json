@@ -1,0 +1,911 @@
+{
+ "duration": 1412,
+ "end": 1412,
+ "off": 4,
+ "audioEnd": 1408.2,
+ "shots": [
+  {
+   "t": 0,
+   "end": 17.2,
+   "set": "masjid",
+   "shot": "approach",
+   "toff": 0
+  },
+  {
+   "t": 17.2,
+   "end": 30.4,
+   "set": "masjid",
+   "shot": "hall",
+   "toff": 0
+  },
+  {
+   "t": 30.4,
+   "end": 45.2,
+   "set": "masjid",
+   "shot": "rows",
+   "toff": 0
+  },
+  {
+   "t": 45.2,
+   "end": 54,
+   "set": "masjid",
+   "shot": "behind",
+   "toff": 0
+  },
+  {
+   "t": 54,
+   "end": 64.9,
+   "set": "horizon",
+   "shot": "sunset",
+   "toff": 0
+  },
+  {
+   "t": 64.9,
+   "end": 76.4,
+   "set": "horizon",
+   "shot": "sunsetHigh",
+   "toff": 0
+  },
+  {
+   "t": 76.4,
+   "end": 88.1,
+   "set": "horizon",
+   "shot": "ridgeWide",
+   "toff": 0
+  },
+  {
+   "t": 88.1,
+   "end": 100.4,
+   "set": "horizon",
+   "shot": "ridge",
+   "toff": 0
+  },
+  {
+   "t": 100.4,
+   "end": 107.8,
+   "set": "dawn",
+   "shot": "dawn",
+   "toff": 0
+  },
+  {
+   "t": 107.8,
+   "end": 121.2,
+   "set": "study",
+   "shot": "shelves",
+   "toff": 0
+  },
+  {
+   "t": 121.2,
+   "end": 138.2,
+   "set": "study",
+   "shot": "page",
+   "toff": 0
+  },
+  {
+   "t": 138.2,
+   "end": 154.6,
+   "set": "study",
+   "shot": "flame",
+   "toff": 0
+  },
+  {
+   "t": 154.6,
+   "end": 166.7,
+   "set": "study",
+   "shot": "room",
+   "toff": 0
+  },
+  {
+   "t": 166.7,
+   "end": 187.4,
+   "set": "lantern",
+   "shot": "follow",
+   "toff": 0
+  },
+  {
+   "t": 187.4,
+   "end": 202.3,
+   "set": "lantern",
+   "shot": "above",
+   "toff": 0
+  },
+  {
+   "t": 202.3,
+   "end": 215.2,
+   "set": "lantern",
+   "shot": "low",
+   "toff": 0
+  },
+  {
+   "t": 215.2,
+   "end": 232.9,
+   "set": "masjid",
+   "shot": "dusk",
+   "toff": 0
+  },
+  {
+   "t": 232.9,
+   "end": 242.9,
+   "set": "horizon",
+   "shot": "ridge",
+   "toff": 0
+  },
+  {
+   "t": 242.9,
+   "end": 262.6,
+   "set": "lantern",
+   "shot": "follow",
+   "toff": 0
+  },
+  {
+   "t": 262.6,
+   "end": 272.2,
+   "set": "black",
+   "shot": "title",
+   "toff": 0
+  },
+  {
+   "t": 272.2,
+   "end": 293.2,
+   "set": "dnight",
+   "shot": "stars",
+   "toff": 0
+  },
+  {
+   "t": 293.2,
+   "end": 307.6,
+   "set": "dnight",
+   "shot": "witness",
+   "toff": 0
+  },
+  {
+   "t": 307.6,
+   "end": 319.9,
+   "set": "cosmos",
+   "shot": "earth",
+   "toff": 0
+  },
+  {
+   "t": 319.9,
+   "end": 331.2,
+   "set": "deep",
+   "shot": "descend",
+   "toff": 0
+  },
+  {
+   "t": 331.2,
+   "end": 338.2,
+   "set": "deep",
+   "shot": "lookUp",
+   "toff": 0
+  },
+  {
+   "t": 338.2,
+   "end": 352.4,
+   "set": "mushaf",
+   "shot": "approach",
+   "toff": 0
+  },
+  {
+   "t": 352.4,
+   "end": 366.4,
+   "set": "mushaf",
+   "shot": "over",
+   "toff": 0
+  },
+  {
+   "t": 366.4,
+   "end": 371.3,
+   "set": "mushaf",
+   "shot": "wide",
+   "toff": 0
+  },
+  {
+   "t": 371.3,
+   "end": 386,
+   "set": "cosmos",
+   "shot": "heavens",
+   "toff": 0
+  },
+  {
+   "t": 386,
+   "end": 403.1,
+   "set": "study",
+   "shot": "shelves",
+   "toff": 0
+  },
+  {
+   "t": 403.1,
+   "end": 419.4,
+   "set": "palms",
+   "shot": "oasis",
+   "toff": 0
+  },
+  {
+   "t": 419.4,
+   "end": 438.9,
+   "set": "palms",
+   "shot": "grove",
+   "toff": 0
+  },
+  {
+   "t": 438.9,
+   "end": 458.6,
+   "set": "horizon",
+   "shot": "sunset",
+   "toff": 0
+  },
+  {
+   "t": 458.6,
+   "end": 477.5,
+   "set": "house",
+   "shot": "garden",
+   "toff": 0
+  },
+  {
+   "t": 477.5,
+   "end": 484.7,
+   "set": "house",
+   "shot": "cot",
+   "toff": 0
+  },
+  {
+   "t": 484.7,
+   "end": 505.8,
+   "set": "house",
+   "shot": "mother",
+   "toff": 0
+  },
+  {
+   "t": 505.8,
+   "end": 516.7,
+   "set": "palms",
+   "shot": "dates",
+   "toff": 0
+  },
+  {
+   "t": 516.7,
+   "end": 524.2,
+   "set": "cosmos",
+   "shot": "earth",
+   "toff": 0
+  },
+  {
+   "t": 524.2,
+   "end": 536.7,
+   "set": "larks",
+   "shot": "field",
+   "toff": 0
+  },
+  {
+   "t": 536.7,
+   "end": 549.7,
+   "set": "larks",
+   "shot": "nest",
+   "toff": 0
+  },
+  {
+   "t": 549.7,
+   "end": 563.3,
+   "set": "larks",
+   "shot": "snake",
+   "toff": 0
+  },
+  {
+   "t": 563.3,
+   "end": 571.6,
+   "set": "larks",
+   "shot": "blade",
+   "toff": 0
+  },
+  {
+   "t": 571.6,
+   "end": 585.6,
+   "set": "larks",
+   "shot": "bladeDown",
+   "toff": 0
+  },
+  {
+   "t": 585.6,
+   "end": 598.65,
+   "set": "night",
+   "shot": "tiltDown",
+   "toff": 570.15
+  },
+  {
+   "t": 598.65,
+   "end": 603.75,
+   "set": "dew",
+   "shot": "macro",
+   "toff": 570.15
+  },
+  {
+   "t": 603.75,
+   "end": 613.95,
+   "set": "land",
+   "shot": "hikers",
+   "toff": 570.15
+  },
+  {
+   "t": 613.95,
+   "end": 622.65,
+   "set": "land",
+   "shot": "flyover",
+   "toff": 570.15
+  },
+  {
+   "t": 622.65,
+   "end": 629.35,
+   "set": "land",
+   "shot": "summit",
+   "toff": 570.15
+  },
+  {
+   "t": 629.35,
+   "end": 636.35,
+   "set": "land",
+   "shot": "drive",
+   "toff": 570.15
+  },
+  {
+   "t": 636.35,
+   "end": 643.95,
+   "set": "oak",
+   "shot": "craneUp",
+   "toff": 570.15
+  },
+  {
+   "t": 643.95,
+   "end": 650.05,
+   "set": "forest",
+   "shot": "redwoods",
+   "toff": 570.15
+  },
+  {
+   "t": 650.05,
+   "end": 656.15,
+   "set": "sea",
+   "shot": "fleet",
+   "toff": 570.15
+  },
+  {
+   "t": 656.15,
+   "end": 660.55,
+   "set": "sea",
+   "shot": "dhowsLow",
+   "toff": 570.15
+  },
+  {
+   "t": 660.55,
+   "end": 665.75,
+   "set": "sea",
+   "shot": "dhowsWide",
+   "toff": 570.15
+  },
+  {
+   "t": 665.75,
+   "end": 672.15,
+   "set": "sea",
+   "shot": "vikings",
+   "toff": 570.15
+  },
+  {
+   "t": 672.15,
+   "end": 680.15,
+   "set": "sea",
+   "shot": "galleons",
+   "toff": 570.15
+  },
+  {
+   "t": 680.15,
+   "end": 686.85,
+   "set": "yard",
+   "shot": "ribs",
+   "toff": 570.15
+  },
+  {
+   "t": 686.85,
+   "end": 693.95,
+   "set": "sea",
+   "shot": "crossing",
+   "toff": 570.15
+  },
+  {
+   "t": 693.95,
+   "end": 700.15,
+   "set": "sea",
+   "shot": "coastDhow",
+   "toff": 570.15
+  },
+  {
+   "t": 700.15,
+   "end": 706.35,
+   "set": "sea",
+   "shot": "coastViking",
+   "toff": 570.15
+  },
+  {
+   "t": 706.35,
+   "end": 714.65,
+   "set": "sea",
+   "shot": "tallArc",
+   "toff": 570.15
+  },
+  {
+   "t": 714.65,
+   "end": 722.65,
+   "set": "sea",
+   "shot": "tallLow",
+   "toff": 570.15
+  },
+  {
+   "t": 722.65,
+   "end": 731.25,
+   "set": "storm",
+   "shot": "mastClimb",
+   "toff": 570.15
+  },
+  {
+   "t": 731.25,
+   "end": 739.05,
+   "set": "rough",
+   "shot": "smallBoat",
+   "toff": 570.15
+  },
+  {
+   "t": 739.05,
+   "end": 746.75,
+   "set": "storm",
+   "shot": "toNest",
+   "toff": 570.15
+  },
+  {
+   "t": 746.75,
+   "end": 754.05,
+   "set": "storm",
+   "shot": "nestPOV",
+   "toff": 570.15
+  },
+  {
+   "t": 754.05,
+   "end": 760.35,
+   "set": "storm",
+   "shot": "nestWide",
+   "toff": 570.15
+  },
+  {
+   "t": 760.35,
+   "end": 766.15,
+   "set": "storm",
+   "shot": "lookout",
+   "toff": 570.15
+  },
+  {
+   "t": 766.15,
+   "end": 774.45,
+   "set": "ice",
+   "shot": "icy",
+   "toff": 570.15
+  },
+  {
+   "t": 774.45,
+   "end": 784.55,
+   "set": "forest",
+   "shot": "enter",
+   "toff": 570.15
+  },
+  {
+   "t": 784.55,
+   "end": 790.75,
+   "set": "forest",
+   "shot": "bareGround",
+   "toff": 570.15
+  },
+  {
+   "t": 790.75,
+   "end": 799.35,
+   "set": "forest",
+   "shot": "galls",
+   "toff": 570.15
+  },
+  {
+   "t": 799.35,
+   "end": 809.15,
+   "set": "forest",
+   "shot": "gallsRise",
+   "toff": 570.15
+  },
+  {
+   "t": 809.15,
+   "end": 819.15,
+   "set": "forest",
+   "shot": "trunk",
+   "toff": 570.15
+  },
+  {
+   "t": 819.15,
+   "end": 827.05,
+   "set": "gall",
+   "shot": "turn",
+   "toff": 570.15
+  },
+  {
+   "t": 827.05,
+   "end": 836.35,
+   "set": "forest",
+   "shot": "friends",
+   "toff": 570.15
+  },
+  {
+   "t": 836.35,
+   "end": 845.15,
+   "set": "forest",
+   "shot": "canopy",
+   "toff": 570.15
+  },
+  {
+   "t": 845.15,
+   "end": 854.75,
+   "set": "forest",
+   "shot": "friends2",
+   "toff": 570.15
+  },
+  {
+   "t": 854.75,
+   "end": 865.95,
+   "set": "gall",
+   "shot": "open",
+   "toff": 570.15
+  },
+  {
+   "t": 865.95,
+   "end": 874.35,
+   "set": "bud",
+   "shot": "waspBeam",
+   "toff": 570.15
+  },
+  {
+   "t": 874.35,
+   "end": 882.45,
+   "set": "bud",
+   "shot": "waspRise",
+   "toff": 570.15
+  },
+  {
+   "t": 882.45,
+   "end": 890.25,
+   "set": "bud",
+   "shot": "bud",
+   "toff": 570.15
+  },
+  {
+   "t": 890.25,
+   "end": 899.45,
+   "set": "oak",
+   "shot": "crown",
+   "toff": 570.15
+  },
+  {
+   "t": 899.45,
+   "end": 908.35,
+   "set": "bud",
+   "shot": "land",
+   "toff": 570.15
+  },
+  {
+   "t": 908.35,
+   "end": 918.95,
+   "set": "bud",
+   "shot": "wrap",
+   "toff": 570.15
+  },
+  {
+   "t": 918.95,
+   "end": 926.35,
+   "set": "bud",
+   "shot": "wrap2",
+   "toff": 570.15
+  },
+  {
+   "t": 926.35,
+   "end": 935.95,
+   "set": "bud",
+   "shot": "drop",
+   "toff": 570.15
+  },
+  {
+   "t": 935.95,
+   "end": 943.05,
+   "set": "forest",
+   "shot": "landing",
+   "toff": 570.15
+  },
+  {
+   "t": 943.05,
+   "end": 951.25,
+   "set": "gall",
+   "shot": "inside",
+   "toff": 570.15
+  },
+  {
+   "t": 951.25,
+   "end": 958.75,
+   "set": "gall",
+   "shot": "eat",
+   "toff": 570.15
+  },
+  {
+   "t": 958.75,
+   "end": 966.95,
+   "set": "gall",
+   "shot": "emerge",
+   "toff": 570.15
+  },
+  {
+   "t": 966.95,
+   "end": 979.55,
+   "set": "forest",
+   "shot": "alone",
+   "toff": 570.15
+  },
+  {
+   "t": 979.55,
+   "end": 986.35,
+   "set": "oak",
+   "shot": "waspScale",
+   "toff": 570.15
+  },
+  {
+   "t": 986.35,
+   "end": 993.35,
+   "set": "oak",
+   "shot": "pullBack",
+   "toff": 570.15
+  },
+  {
+   "t": 993.35,
+   "end": 1004.25,
+   "set": "oak",
+   "shot": "dayArc",
+   "toff": 570.15
+  },
+  {
+   "t": 1004.25,
+   "end": 1011.9,
+   "set": "land",
+   "shot": "sunrise",
+   "toff": 570.15
+  },
+  {
+   "t": 1011.9,
+   "end": 1026.9,
+   "set": "cosmos",
+   "shot": "sunrise",
+   "toff": 0
+  },
+  {
+   "t": 1026.9,
+   "end": 1038,
+   "set": "mushaf",
+   "shot": "over",
+   "toff": 0
+  },
+  {
+   "t": 1038,
+   "end": 1042.7,
+   "set": "horizon",
+   "shot": "sunsetHigh",
+   "toff": 0
+  },
+  {
+   "t": 1042.7,
+   "end": 1052.9,
+   "set": "palms",
+   "shot": "dates",
+   "toff": 0
+  },
+  {
+   "t": 1052.9,
+   "end": 1070,
+   "set": "dnight",
+   "shot": "stars",
+   "toff": 0
+  },
+  {
+   "t": 1070,
+   "end": 1080,
+   "set": "cosmos",
+   "shot": "earth",
+   "toff": 0
+  },
+  {
+   "t": 1080,
+   "end": 1092,
+   "set": "dnight",
+   "shot": "witness",
+   "toff": 0
+  },
+  {
+   "t": 1092,
+   "end": 1105.5,
+   "set": "cosmos",
+   "shot": "heavens",
+   "toff": 0
+  },
+  {
+   "t": 1105.5,
+   "end": 1119.1,
+   "set": "masjid",
+   "shot": "dusk",
+   "toff": 0
+  },
+  {
+   "t": 1119.1,
+   "end": 1130.1,
+   "set": "cosmos",
+   "shot": "sunrise",
+   "toff": 0
+  },
+  {
+   "t": 1130.1,
+   "end": 1148.6,
+   "set": "horizon",
+   "shot": "ridgeWide",
+   "toff": 0
+  },
+  {
+   "t": 1148.6,
+   "end": 1165.1,
+   "set": "palms",
+   "shot": "oasis",
+   "toff": 0
+  },
+  {
+   "t": 1165.1,
+   "end": 1176.4,
+   "set": "dawn",
+   "shot": "dawn",
+   "toff": 0
+  },
+  {
+   "t": 1176.4,
+   "end": 1192.8,
+   "set": "mushaf",
+   "shot": "wide",
+   "toff": 0
+  },
+  {
+   "t": 1192.8,
+   "end": 1197.5,
+   "set": "cosmos",
+   "shot": "sunMoon",
+   "toff": 0
+  },
+  {
+   "t": 1197.5,
+   "end": 1201.3,
+   "set": "night",
+   "shot": "tiltDown",
+   "toff": 1182.05
+  },
+  {
+   "t": 1201.3,
+   "end": 1207.6,
+   "set": "horizon",
+   "shot": "sunsetHigh",
+   "toff": 0
+  },
+  {
+   "t": 1207.6,
+   "end": 1217.6,
+   "set": "horizon",
+   "shot": "sunset",
+   "toff": 0
+  },
+  {
+   "t": 1217.6,
+   "end": 1222.6,
+   "set": "land",
+   "shot": "flyover",
+   "toff": 1173.8
+  },
+  {
+   "t": 1222.6,
+   "end": 1229.1,
+   "set": "palms",
+   "shot": "dates",
+   "toff": 0
+  },
+  {
+   "t": 1229.1,
+   "end": 1235,
+   "set": "larks",
+   "shot": "field",
+   "toff": 0
+  },
+  {
+   "t": 1235,
+   "end": 1242.6,
+   "set": "cosmos",
+   "shot": "earth",
+   "toff": 0
+  },
+  {
+   "t": 1242.6,
+   "end": 1261.1,
+   "set": "cosmos",
+   "shot": "heavens",
+   "toff": 0
+  },
+  {
+   "t": 1261.1,
+   "end": 1282.4,
+   "set": "dawn",
+   "shot": "duaClose",
+   "toff": 0
+  },
+  {
+   "t": 1282.4,
+   "end": 1293.3,
+   "set": "study",
+   "shot": "room",
+   "toff": 0
+  },
+  {
+   "t": 1293.3,
+   "end": 1314.8,
+   "set": "study",
+   "shot": "flame",
+   "toff": 0
+  },
+  {
+   "t": 1314.8,
+   "end": 1321.8,
+   "set": "palms",
+   "shot": "grove",
+   "toff": 0
+  },
+  {
+   "t": 1321.8,
+   "end": 1332.7,
+   "set": "road",
+   "shot": "pass",
+   "toff": 1325.3
+  },
+  {
+   "t": 1332.7,
+   "end": 1347.4,
+   "set": "road",
+   "shot": "follow",
+   "toff": 1328.7
+  },
+  {
+   "t": 1347.4,
+   "end": 1359.8,
+   "set": "road",
+   "shot": "empty",
+   "toff": 0
+  },
+  {
+   "t": 1359.8,
+   "end": 1382,
+   "set": "road",
+   "shot": "follow",
+   "toff": 1329.8
+  },
+  {
+   "t": 1382,
+   "end": 1396.7,
+   "set": "horizon",
+   "shot": "sunset",
+   "toff": 0
+  },
+  {
+   "t": 1396.7,
+   "end": 1412,
+   "set": "masjid",
+   "shot": "rows",
+   "toff": 0
+  }
+ ]
+}

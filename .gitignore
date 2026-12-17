@@ -15,3 +15,5 @@ public/elephant.wav
 public/oak.wav
 public/oak-sfx.wav
 public/oak-film-sfx.wav
+public/lesson-*.wav
+out/l*/
