@@ -1,0 +1,498 @@
+{
+ "duration": 485.4,
+ "end": 485.4,
+ "off": 6,
+ "audioEnd": 481.5,
+ "shots": [
+  {
+   "t": 0,
+   "end": 12.3,
+   "set": "potter",
+   "shot": "wheel",
+   "toff": -24
+  },
+  {
+   "t": 12.3,
+   "end": 16.5,
+   "set": "potter",
+   "shot": "room",
+   "toff": -24
+  },
+  {
+   "t": 16.5,
+   "end": 23.1,
+   "set": "field",
+   "shot": "wide",
+   "toff": 0
+  },
+  {
+   "t": 23.1,
+   "end": 28.2,
+   "set": "field",
+   "shot": "lights",
+   "toff": 0
+  },
+  {
+   "t": 28.2,
+   "end": 39.1,
+   "set": "field",
+   "shot": "tee",
+   "toff": 0
+  },
+  {
+   "t": 39.1,
+   "end": 43.9,
+   "set": "field",
+   "shot": "lights",
+   "toff": 0
+  },
+  {
+   "t": 43.9,
+   "end": 53,
+   "set": "field",
+   "shot": "tee",
+   "toff": 0
+  },
+  {
+   "t": 53,
+   "end": 56.8,
+   "set": "field",
+   "shot": "wide",
+   "toff": 0
+  },
+  {
+   "t": 56.8,
+   "end": 65,
+   "set": "potter",
+   "shot": "wheel",
+   "toff": -24
+  },
+  {
+   "t": 65,
+   "end": 72.6,
+   "set": "potter",
+   "shot": "shelf",
+   "toff": -24
+  },
+  {
+   "t": 72.6,
+   "end": 78.7,
+   "set": "golf",
+   "shot": "wide",
+   "toff": 70.59999999999991
+  },
+  {
+   "t": 78.7,
+   "end": 84.1,
+   "set": "golf",
+   "shot": "putt",
+   "toff": 70.59999999999991
+  },
+  {
+   "t": 84.1,
+   "end": 87.1,
+   "set": "golf",
+   "shot": "cup",
+   "toff": 70.59999999999991
+  },
+  {
+   "t": 87.1,
+   "end": 93.1,
+   "set": "golf",
+   "shot": "putt",
+   "toff": 70.59999999999991
+  },
+  {
+   "t": 93.1,
+   "end": 98.7,
+   "set": "golf",
+   "shot": "cup",
+   "toff": 70.59999999999991
+  },
+  {
+   "t": 98.7,
+   "end": 104.1,
+   "set": "potter",
+   "shot": "board",
+   "toff": -24
+  },
+  {
+   "t": 104.1,
+   "end": 113.4,
+   "set": "potter",
+   "shot": "shelf",
+   "toff": -24
+  },
+  {
+   "t": 113.4,
+   "end": 121.6,
+   "set": "shop",
+   "shot": "desk",
+   "toff": 73.40000000000009
+  },
+  {
+   "t": 121.6,
+   "end": 126.7,
+   "set": "potter",
+   "shot": "wheel",
+   "toff": -24
+  },
+  {
+   "t": 126.7,
+   "end": 132.7,
+   "set": "shop",
+   "shot": "scale",
+   "toff": 73.40000000000009
+  },
+  {
+   "t": 132.7,
+   "end": 136.5,
+   "set": "shop",
+   "shot": "ledger",
+   "toff": 73.40000000000009
+  },
+  {
+   "t": 136.5,
+   "end": 146.4,
+   "set": "shop",
+   "shot": "tea",
+   "toff": 73.40000000000009
+  },
+  {
+   "t": 146.4,
+   "end": 155.6,
+   "set": "shop",
+   "shot": "desk",
+   "toff": 73.40000000000009
+  },
+  {
+   "t": 155.6,
+   "end": 160.3,
+   "set": "shop",
+   "shot": "scale",
+   "toff": 73.40000000000009
+  },
+  {
+   "t": 160.3,
+   "end": 164.4,
+   "set": "potter",
+   "shot": "shelf",
+   "toff": -24
+  },
+  {
+   "t": 164.4,
+   "end": 174,
+   "set": "potter",
+   "shot": "wheel",
+   "toff": -24
+  },
+  {
+   "t": 174,
+   "end": 183.4,
+   "set": "golf",
+   "shot": "putt",
+   "toff": 70.59999999999991
+  },
+  {
+   "t": 183.4,
+   "end": 193.8,
+   "set": "lamps",
+   "shot": "row",
+   "toff": 153.4000000000001
+  },
+  {
+   "t": 193.8,
+   "end": 198.8,
+   "set": "masjid",
+   "shot": "approach",
+   "toff": 0
+  },
+  {
+   "t": 198.8,
+   "end": 202.2,
+   "set": "masjid",
+   "shot": "jamaahRow",
+   "toff": 0
+  },
+  {
+   "t": 202.2,
+   "end": 209.3,
+   "set": "river",
+   "shot": "bank",
+   "toff": 0
+  },
+  {
+   "t": 209.3,
+   "end": 215.3,
+   "set": "laned",
+   "shot": "wait",
+   "toff": 0
+  },
+  {
+   "t": 215.3,
+   "end": 220.9,
+   "set": "laned",
+   "shot": "sandals",
+   "toff": 0
+  },
+  {
+   "t": 220.9,
+   "end": 224.1,
+   "set": "masjid",
+   "shot": "rows",
+   "toff": 0
+  },
+  {
+   "t": 224.1,
+   "end": 227.5,
+   "set": "mushaf",
+   "shot": "approach",
+   "toff": 0
+  },
+  {
+   "t": 227.5,
+   "end": 240.8,
+   "set": "mushaf",
+   "shot": "over",
+   "toff": 0
+  },
+  {
+   "t": 240.8,
+   "end": 248.7,
+   "set": "study",
+   "shot": "page",
+   "toff": 0
+  },
+  {
+   "t": 248.7,
+   "end": 253.2,
+   "set": "laned",
+   "shot": "noon",
+   "toff": 0
+  },
+  {
+   "t": 253.2,
+   "end": 259.2,
+   "set": "horizon",
+   "shot": "sunsetHigh",
+   "toff": 0
+  },
+  {
+   "t": 259.2,
+   "end": 268.7,
+   "set": "horizon",
+   "shot": "ridge",
+   "toff": 0
+  },
+  {
+   "t": 268.7,
+   "end": 276.7,
+   "set": "study",
+   "shot": "flame",
+   "toff": 0
+  },
+  {
+   "t": 276.7,
+   "end": 281.4,
+   "set": "study",
+   "shot": "page",
+   "toff": 0
+  },
+  {
+   "t": 281.4,
+   "end": 286.9,
+   "set": "house",
+   "shot": "garden",
+   "toff": 251.4000000000001
+  },
+  {
+   "t": 286.9,
+   "end": 294,
+   "set": "caravan",
+   "shot": "line",
+   "toff": 0
+  },
+  {
+   "t": 294,
+   "end": 302.6,
+   "set": "villu",
+   "shot": "wide",
+   "toff": 0
+  },
+  {
+   "t": 302.6,
+   "end": 310.1,
+   "set": "villu",
+   "shot": "lake",
+   "toff": 0
+  },
+  {
+   "t": 310.1,
+   "end": 317.3,
+   "set": "villu",
+   "shot": "track",
+   "toff": 0
+  },
+  {
+   "t": 317.3,
+   "end": 323.1,
+   "set": "villu",
+   "shot": "wide",
+   "toff": 0
+  },
+  {
+   "t": 323.1,
+   "end": 328.3,
+   "set": "villu",
+   "shot": "lake",
+   "toff": 0
+  },
+  {
+   "t": 328.3,
+   "end": 338.8,
+   "set": "horizon",
+   "shot": "sunset",
+   "toff": 0
+  },
+  {
+   "t": 338.8,
+   "end": 348.1,
+   "set": "house",
+   "shot": "garden",
+   "toff": 278.8000000000002
+  },
+  {
+   "t": 348.1,
+   "end": 354.1,
+   "set": "river",
+   "shot": "flow",
+   "toff": 0
+  },
+  {
+   "t": 354.1,
+   "end": 361.2,
+   "set": "villu",
+   "shot": "rock",
+   "toff": 0
+  },
+  {
+   "t": 361.2,
+   "end": 364.1,
+   "set": "villu",
+   "shot": "lake",
+   "toff": 0
+  },
+  {
+   "t": 364.1,
+   "end": 371.5,
+   "set": "lamps",
+   "shot": "row",
+   "toff": 153.4000000000001
+  },
+  {
+   "t": 371.5,
+   "end": 377.3,
+   "set": "palms",
+   "shot": "oasis",
+   "toff": 0
+  },
+  {
+   "t": 377.3,
+   "end": 380.1,
+   "set": "potter",
+   "shot": "wheel",
+   "toff": -24
+  },
+  {
+   "t": 380.1,
+   "end": 386.5,
+   "set": "horizon",
+   "shot": "ridge",
+   "toff": 0
+  },
+  {
+   "t": 386.5,
+   "end": 395.7,
+   "set": "masjid",
+   "shot": "jamaahWide",
+   "toff": 0
+  },
+  {
+   "t": 395.7,
+   "end": 405.2,
+   "set": "caravan",
+   "shot": "wide",
+   "toff": 0
+  },
+  {
+   "t": 405.2,
+   "end": 412.3,
+   "set": "caravan",
+   "shot": "halt",
+   "toff": 0
+  },
+  {
+   "t": 412.3,
+   "end": 419.4,
+   "set": "laned",
+   "shot": "noon",
+   "toff": 0
+  },
+  {
+   "t": 419.4,
+   "end": 429.1,
+   "set": "larks",
+   "shot": "field",
+   "toff": 0
+  },
+  {
+   "t": 429.1,
+   "end": 437.7,
+   "set": "horizon",
+   "shot": "ridgeWide",
+   "toff": 0
+  },
+  {
+   "t": 437.7,
+   "end": 448.3,
+   "set": "dnight",
+   "shot": "stars",
+   "toff": 0
+  },
+  {
+   "t": 448.3,
+   "end": 455.1,
+   "set": "study",
+   "shot": "flame",
+   "toff": 0
+  },
+  {
+   "t": 455.1,
+   "end": 461.4,
+   "set": "study",
+   "shot": "room",
+   "toff": 0
+  },
+  {
+   "t": 461.4,
+   "end": 467.3,
+   "set": "paths",
+   "shot": "oneWay",
+   "toff": 0
+  },
+  {
+   "t": 467.3,
+   "end": 473.5,
+   "set": "horizon",
+   "shot": "sunset",
+   "toff": 0
+  },
+  {
+   "t": 473.5,
+   "end": 485.4,
+   "set": "potter",
+   "shot": "wheel",
+   "toff": -24
+  }
+ ]
+}

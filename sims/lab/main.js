@@ -1,11 +1,17 @@
 import {film} from '../lessons/film.js';
-import river from '../lessons/sets/river.js';
+import green from '../lessons/sets/green.js';
+import {rig} from '../oak-film/lib.js';
 
-const T = [['r', 'bridge', 0], ['r', 'bridge', 0], ['r', 'bridgeWide', 0]];
+const T = [['g', 'top'], ['g', 'putt'], ['g', 'cup'], ['g', 'wide']];
 film({
-  end: T.length * 12,
+  end: T.length * 10,
   dis: 0.01,
-  shots: T.map(([s, n, k], i) => [i * 12, s, n, {cut: true, toff: i === 1 ? 0 : i * 12 - 6}]),
-  buildSets: async () => ({r: river()}),
+  shots: T.map(([s, n], i) => [i * 10, s, n, {cut: true, toff: i * 10}]),
+  buildSets: async () => {
+    const g = green();
+    g.shots.top = (u, d, cam) => rig(cam, u, d, {pos: [[0, 30, 0.01], [0, 30, 0.01]], look: [[0, 0, 0], [0, 0, 0]], fov: [50, 50]});
+    g.shots.side = (u, d, cam) => rig(cam, u, d, {pos: [[0, 3, 25], [0, 3, 25]], look: [[0, 1, 0], [0, 1, 0]], fov: [50, 50]});
+    return {g};
+  },
   fade: () => 1,
 });
