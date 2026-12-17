@@ -221,7 +221,8 @@ export default function river() {
     // behind the two as they cross the bridge together
     bridge: (u, d, cam, tt) => {
       const x = walkX(tt, 0);
-      rig(cam, u, d, {pos: [[x - 8, groundY(x - 8) + 3.2, ZB - 2.2], [x - 7.5, groundY(x - 7.5) + 3.0, ZB - 1.8]], look: [[x + 12, groundY(x + 6) + 2.6, ZB + 0.6], [x + 12, groundY(x + 6) + 2.4, ZB + 0.4]], fov: [44, 42], drift: 0.03});
+      const cy = (dx) => Math.max(groundY(x + dx) + 0.6, groundY(x) + 2.0);
+      rig(cam, u, d, {pos: [[x - 4.6, cy(-4.6), ZB - 1.4], [x - 4.2, cy(-4.2), ZB - 1.1]], look: [[x + 4, groundY(x) + 0.3, ZB + 0.3], [x + 4, groundY(x) + 0.3, ZB + 0.2]], fov: [42, 40], drift: 0.03});
       return {exp: 1.0};
     },
     // from downstream, low on the water: the bridge, two small figures on it

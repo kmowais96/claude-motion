@@ -1,0 +1,127 @@
+{
+ "duration": 119.4,
+ "end": 119.4,
+ "off": 6,
+ "audioEnd": 115.5,
+ "shots": [
+  {
+   "t": 0,
+   "end": 9.2,
+   "set": "river",
+   "shot": "flow",
+   "toff": 9
+  },
+  {
+   "t": 9.2,
+   "end": 21,
+   "set": "river",
+   "shot": "bank",
+   "toff": 9
+  },
+  {
+   "t": 21,
+   "end": 27.3,
+   "set": "river",
+   "shot": "bridge",
+   "toff": 9
+  },
+  {
+   "t": 27.3,
+   "end": 33.1,
+   "set": "river",
+   "shot": "bridgeWide",
+   "toff": 9
+  },
+  {
+   "t": 33.1,
+   "end": 38.8,
+   "set": "house",
+   "shot": "garden",
+   "toff": 3.099999999999909
+  },
+  {
+   "t": 38.8,
+   "end": 46.4,
+   "set": "masjid",
+   "shot": "jamaahRow",
+   "toff": 0
+  },
+  {
+   "t": 46.4,
+   "end": 51.6,
+   "set": "paths",
+   "shot": "oneWay",
+   "toff": 0
+  },
+  {
+   "t": 51.6,
+   "end": 58.1,
+   "set": "river",
+   "shot": "valley",
+   "toff": 9
+  },
+  {
+   "t": 58.1,
+   "end": 65.4,
+   "set": "masjid",
+   "shot": "jamaahWide",
+   "toff": 0
+  },
+  {
+   "t": 65.4,
+   "end": 71.7,
+   "set": "lamps",
+   "shot": "row",
+   "toff": 35.40000000000009
+  },
+  {
+   "t": 71.7,
+   "end": 78.9,
+   "set": "potter",
+   "shot": "wheel",
+   "toff": 69.69999999999982
+  },
+  {
+   "t": 78.9,
+   "end": 84.1,
+   "set": "potter",
+   "shot": "room",
+   "toff": 69.69999999999982
+  },
+  {
+   "t": 84.1,
+   "end": 91,
+   "set": "potter",
+   "shot": "shelf",
+   "toff": 69.69999999999982
+  },
+  {
+   "t": 91,
+   "end": 96.9,
+   "set": "potter",
+   "shot": "wheel",
+   "toff": 69.69999999999982
+  },
+  {
+   "t": 96.9,
+   "end": 104.9,
+   "set": "potter",
+   "shot": "board",
+   "toff": 69.69999999999982
+  },
+  {
+   "t": 104.9,
+   "end": 110,
+   "set": "potter",
+   "shot": "shelf",
+   "toff": 69.69999999999982
+  },
+  {
+   "t": 110,
+   "end": 119.4,
+   "set": "potter",
+   "shot": "wheel",
+   "toff": 69.69999999999982
+  }
+ ]
+}
