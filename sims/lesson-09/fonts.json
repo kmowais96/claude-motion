@@ -1,0 +1,6 @@
+[
+  {"family": "Instrument Serif", "file": "@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2", "weight": 400, "style": "normal"},
+  {"family": "Instrument Serif", "file": "@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2", "weight": 400, "style": "italic"},
+  {"family": "Amiri", "file": "@fontsource/amiri/files/amiri-arabic-700-normal.woff2", "weight": 700, "style": "normal"},
+  {"family": "Amiri Quran", "file": "@fontsource/amiri-quran/files/amiri-quran-arabic-400-normal.woff2", "weight": 400, "style": "normal"}
+]
