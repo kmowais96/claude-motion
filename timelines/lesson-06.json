@@ -1,0 +1,155 @@
+{
+ "duration": 154.9,
+ "end": 154.9,
+ "off": 6,
+ "audioEnd": 151,
+ "shots": [
+  {
+   "t": 0,
+   "end": 12.7,
+   "set": "shop",
+   "shot": "desk",
+   "toff": 10.699999999999818
+  },
+  {
+   "t": 12.7,
+   "end": 20.2,
+   "set": "road",
+   "shot": "follow",
+   "toff": 8.699999999999818
+  },
+  {
+   "t": 20.2,
+   "end": 25.4,
+   "set": "shop",
+   "shot": "scale",
+   "toff": 10.699999999999818
+  },
+  {
+   "t": 25.4,
+   "end": 30,
+   "set": "lamps",
+   "shot": "first",
+   "toff": 26
+  },
+  {
+   "t": 30,
+   "end": 37.5,
+   "set": "lamps",
+   "shot": "run",
+   "toff": 26
+  },
+  {
+   "t": 37.5,
+   "end": 48.3,
+   "set": "shop",
+   "shot": "desk",
+   "toff": 10.699999999999818
+  },
+  {
+   "t": 48.3,
+   "end": 60.9,
+   "set": "house",
+   "shot": "garden",
+   "toff": 28.300000000000182
+  },
+  {
+   "t": 60.9,
+   "end": 70.1,
+   "set": "shop",
+   "shot": "scale",
+   "toff": 10.699999999999818
+  },
+  {
+   "t": 70.1,
+   "end": 81.5,
+   "set": "shop",
+   "shot": "ledger",
+   "toff": 10.699999999999818
+  },
+  {
+   "t": 81.5,
+   "end": 90.8,
+   "set": "shop",
+   "shot": "scale",
+   "toff": 10.699999999999818
+  },
+  {
+   "t": 90.8,
+   "end": 96.1,
+   "set": "shop",
+   "shot": "ledger",
+   "toff": 10.699999999999818
+  },
+  {
+   "t": 96.1,
+   "end": 101.2,
+   "set": "shop",
+   "shot": "tea",
+   "toff": 10.699999999999818
+  },
+  {
+   "t": 101.2,
+   "end": 106.8,
+   "set": "road",
+   "shot": "follow",
+   "toff": 91.19999999999982
+  },
+  {
+   "t": 106.8,
+   "end": 111,
+   "set": "shop",
+   "shot": "tea",
+   "toff": 10.699999999999818
+  },
+  {
+   "t": 111,
+   "end": 116.1,
+   "set": "palms",
+   "shot": "oasis",
+   "toff": 0
+  },
+  {
+   "t": 116.1,
+   "end": 125.4,
+   "set": "shop",
+   "shot": "ledger",
+   "toff": 10.699999999999818
+  },
+  {
+   "t": 125.4,
+   "end": 131.8,
+   "set": "shop",
+   "shot": "scale",
+   "toff": 10.699999999999818
+  },
+  {
+   "t": 131.8,
+   "end": 137.2,
+   "set": "study",
+   "shot": "flame",
+   "toff": 0
+  },
+  {
+   "t": 137.2,
+   "end": 143.9,
+   "set": "horizon",
+   "shot": "ridgeWide",
+   "toff": 0
+  },
+  {
+   "t": 143.9,
+   "end": 149.1,
+   "set": "masjid",
+   "shot": "jamaahRow",
+   "toff": 0
+  },
+  {
+   "t": 149.1,
+   "end": 154.9,
+   "set": "lamps",
+   "shot": "row",
+   "toff": 26
+  }
+ ]
+}

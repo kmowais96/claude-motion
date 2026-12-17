@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {NOISE, fbm, makeSky, rig} from '../../oak-film/lib.js';
+import {worshipper} from './masjid.js';
 import {canopyField, groundMat, lights, motes} from '../../oak-film/sets/common.js';
 
 // "The teacher is like a river. The river has water: do what you want. Drink it,
@@ -123,6 +124,7 @@ export default function river() {
     const side = r() < 0.5 ? -1 : 1;
     const x = C(z) + side * (W + 7 + r() ** 1.6 * 90);
     const sc = 1.8 + r() * 2.4;
+    if (Math.abs(z - 30) < 6 && Math.abs(x - C(z)) < W + 24) continue; // keep the bridge's approaches clear
     TP.push([x, height(x, z), z, sc, r()]);
   }
   scene.add(canopyField(TP.length, (i) => {
@@ -156,6 +158,45 @@ export default function river() {
   // morning mist lying on the water
   const glint = motes(160, [-20, 0.1, -20, 40, 3, 50], {size: 0.04, color: '#fff4d8', opacity: 0.6});
   scene.add(glint);
+  // a wooden footbridge arching over the river, and two people crossing it
+  // together (relationships), seen only from behind or far off
+  const ZB = 30, XB0 = C(ZB) - W - 3, XB1 = C(ZB) + W + 3;
+  const deckY = (x) => (x < XB0 || x > XB1 ? -1e9 : 0.7 + 1.3 * Math.sin(Math.PI * (x - XB0) / (XB1 - XB0)));
+  const groundY = (x) => Math.max(deckY(x), height(x, ZB));
+  const plankM = new THREE.MeshStandardMaterial({color: '#7a5a3a', roughness: 0.9});
+  const NP = Math.ceil((XB1 - XB0) / 0.32);
+  const planks = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.07, 1.7), plankM, NP);
+  for (let i = 0; i < NP; i++) {
+    const x = XB0 + (i + 0.5) * 0.32;
+    const sl = (deckY(x + 0.05) - deckY(x - 0.05)) / 0.1;
+    o.position.set(x, deckY(x), ZB);
+    o.rotation.set(0, 0, Math.atan(sl));
+    o.scale.setScalar(1);
+    o.updateMatrix();
+    planks.setMatrixAt(i, o.matrix);
+  }
+  scene.add(planks);
+  for (const zs of [-0.8, 0.8]) {
+    const pts = [];
+    for (let x = XB0; x <= XB1 + 1e-6; x += (XB1 - XB0) / 30) pts.push(new THREE.Vector3(x, deckY(x) + 0.95, ZB + zs));
+    scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.04, 6, false), plankM));
+    for (let x = XB0 + 0.2; x < XB1; x += 1.4) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.0, 0.08), plankM);
+      post.position.set(x, deckY(x) + 0.5, ZB + zs);
+      scene.add(post);
+    }
+  }
+  const pair = [worshipper({thobe: '#e8e0d0', pose: 'stand'}), worshipper({thobe: '#8a7a64', cap: '#e8e0d0', pose: 'stand'})];
+  for (const p of pair) {
+    const {armL, armR} = p.userData.limbs;
+    armL.rotation.set(0, 0, 0.08);
+    armR.rotation.set(0, 0, -0.08);
+  }
+  for (const p of pair) {
+    p.rotation.y = Math.PI / 2; // walking toward +x, across
+    scene.add(p);
+  }
+  const walkX = (tt, i) => XB0 - 7 + Math.min(Math.max(0, tt), 60) * 0.8 - i * 0.15;
   lights(scene, {sky: '#c8d8e8', ground: '#5a6a40', hemi: 1.0, sun: '#ffe8c0', sunI: 2.4, dir: [SUNV[0] * 100, SUNV[1] * 100, SUNV[2] * 100]});
 
   const at = (z, dx = 0, y = 0) => [C(z) + dx, y, z];
@@ -177,6 +218,17 @@ export default function river() {
       rig(cam, u, d, {pos: [on(10, -W + 2.2, 0.75), on(13, -W + 2.4, 0.7)], look: [at(26, -W + 2.5, 0.0), at(29, -W + 3, 0.0)], fov: [40, 36], drift: 0.03});
       return {exp: 1.0};
     },
+    // behind the two as they cross the bridge together
+    bridge: (u, d, cam, tt) => {
+      const x = walkX(tt, 0);
+      rig(cam, u, d, {pos: [[x - 8, groundY(x - 8) + 3.2, ZB - 2.2], [x - 7.5, groundY(x - 7.5) + 3.0, ZB - 1.8]], look: [[x + 12, groundY(x + 6) + 2.6, ZB + 0.6], [x + 12, groundY(x + 6) + 2.4, ZB + 0.4]], fov: [44, 42], drift: 0.03});
+      return {exp: 1.0};
+    },
+    // from downstream, low on the water: the bridge, two small figures on it
+    bridgeWide: (u, d, cam) => {
+      rig(cam, u, d, {pos: [at(ZB + 30, -2, 1.2), at(ZB + 26, -1, 1.3)], look: [at(ZB, 0, 2.2), at(ZB, 0.5, 2.2)], fov: [38, 34], drift: 0.05});
+      return {exp: 1.0};
+    },
     // across: the far bank, the water sliding through the frame
     across: (u, d, cam) => {
       rig(cam, u, d, {pos: [on(0, -W - 0.5, 1.5), on(4, -W - 0.5, 1.4)], look: [at(2, W + 6, 1.2), at(6, W + 6, 1.2)], fov: [36, 34], drift: 0.03});
@@ -188,6 +240,11 @@ export default function river() {
     shots,
     update(t, cam) {
       sky.update(t, cam);
+      pair.forEach((p, i) => {
+        const x = walkX(t, i);
+        p.position.set(x, groundY(x), ZB + (i ? 0.32 : -0.32));
+        p.userData.walk(t + i * 0.3, x < walkX(60, 0) ? 0.9 : 0);
+      });
       water.uniforms.uTime.value = t;
       glint.userData.update(t);
     },
