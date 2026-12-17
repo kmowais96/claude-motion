@@ -1,0 +1,246 @@
+{
+ "duration": 399.5,
+ "end": 399.5,
+ "off": 6,
+ "audioEnd": 395.6,
+ "shots": [
+  {
+   "t": 0,
+   "end": 9.7,
+   "set": "room",
+   "shot": "wide",
+   "toff": 0
+  },
+  {
+   "t": 9.7,
+   "end": 22.8,
+   "set": "horizon",
+   "shot": "ridge",
+   "toff": 0
+  },
+  {
+   "t": 22.8,
+   "end": 35.4,
+   "set": "paths",
+   "shot": "walker",
+   "toff": 0
+  },
+  {
+   "t": 35.4,
+   "end": 48.8,
+   "set": "masjid",
+   "shot": "jamaahWide",
+   "toff": 0
+  },
+  {
+   "t": 48.8,
+   "end": 67.4,
+   "set": "study",
+   "shot": "page",
+   "toff": 0
+  },
+  {
+   "t": 67.4,
+   "end": 86.1,
+   "set": "paths",
+   "shot": "oneWay",
+   "toff": 0
+  },
+  {
+   "t": 86.1,
+   "end": 102.2,
+   "set": "lamps",
+   "shot": "row",
+   "toff": -33.899999999999864
+  },
+  {
+   "t": 102.2,
+   "end": 107.2,
+   "set": "dnight",
+   "shot": "stars",
+   "toff": 0
+  },
+  {
+   "t": 107.2,
+   "end": 119.5,
+   "set": "masjid",
+   "shot": "rows",
+   "toff": 0
+  },
+  {
+   "t": 119.5,
+   "end": 125,
+   "set": "horizon",
+   "shot": "sunsetHigh",
+   "toff": 0
+  },
+  {
+   "t": 125,
+   "end": 140.2,
+   "set": "fieldbook",
+   "shot": "pages",
+   "toff": 124.5
+  },
+  {
+   "t": 140.2,
+   "end": 149.7,
+   "set": "paths",
+   "shot": "many",
+   "toff": 0
+  },
+  {
+   "t": 149.7,
+   "end": 161.8,
+   "set": "masjid",
+   "shot": "jamaahRow",
+   "toff": 0
+  },
+  {
+   "t": 161.8,
+   "end": 166.6,
+   "set": "room",
+   "shot": "bed",
+   "toff": 0
+  },
+  {
+   "t": 166.6,
+   "end": 174.8,
+   "set": "room",
+   "shot": "shoes",
+   "toff": 0
+  },
+  {
+   "t": 174.8,
+   "end": 182.8,
+   "set": "road",
+   "shot": "follow",
+   "toff": 170.80000000000018
+  },
+  {
+   "t": 182.8,
+   "end": 192,
+   "set": "room",
+   "shot": "shine",
+   "toff": 0
+  },
+  {
+   "t": 192,
+   "end": 204.7,
+   "set": "room",
+   "shot": "wide",
+   "toff": 0
+  },
+  {
+   "t": 204.7,
+   "end": 218,
+   "set": "study",
+   "shot": "room",
+   "toff": 0
+  },
+  {
+   "t": 218,
+   "end": 229.4,
+   "set": "palms",
+   "shot": "oasis",
+   "toff": 0
+  },
+  {
+   "t": 229.4,
+   "end": 235.7,
+   "set": "mushaf",
+   "shot": "over",
+   "toff": 0
+  },
+  {
+   "t": 235.7,
+   "end": 259.1,
+   "set": "study",
+   "shot": "flame",
+   "toff": 0
+  },
+  {
+   "t": 259.1,
+   "end": 269.8,
+   "set": "phone",
+   "shot": "desk",
+   "toff": -1859.6
+  },
+  {
+   "t": 269.8,
+   "end": 284,
+   "set": "phone",
+   "shot": "screen",
+   "toff": -1859.6
+  },
+  {
+   "t": 284,
+   "end": 294,
+   "set": "phone",
+   "shot": "angle",
+   "toff": -1859.6
+  },
+  {
+   "t": 294,
+   "end": 306.8,
+   "set": "horizon",
+   "shot": "sunset",
+   "toff": 0
+  },
+  {
+   "t": 306.8,
+   "end": 317.1,
+   "set": "masjid",
+   "shot": "approach",
+   "toff": 0
+  },
+  {
+   "t": 317.1,
+   "end": 332.4,
+   "set": "room",
+   "shot": "table",
+   "toff": 0
+  },
+  {
+   "t": 332.4,
+   "end": 345.8,
+   "set": "room",
+   "shot": "wide",
+   "toff": 0
+  },
+  {
+   "t": 345.8,
+   "end": 358.9,
+   "set": "room",
+   "shot": "table",
+   "toff": 0
+  },
+  {
+   "t": 358.9,
+   "end": 367.2,
+   "set": "paths",
+   "shot": "oneWay",
+   "toff": 328.9000000000001
+  },
+  {
+   "t": 367.2,
+   "end": 386.9,
+   "set": "room",
+   "shot": "table",
+   "toff": 0
+  },
+  {
+   "t": 386.9,
+   "end": 393.4,
+   "set": "phone",
+   "shot": "desk",
+   "toff": -1859.6
+  },
+  {
+   "t": 393.4,
+   "end": 399.5,
+   "set": "masjid",
+   "shot": "jamaahWide",
+   "toff": 0
+  }
+ ]
+}

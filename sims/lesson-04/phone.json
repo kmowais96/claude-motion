@@ -1,0 +1,21 @@
+{
+ "msgs": [
+  {
+   "at": 2135.9,
+   "text": "Please see the attached."
+  },
+  {
+   "at": 2139.0,
+   "text": "Look at your WhatsApp and look at your email."
+  }
+ ],
+ "toasts": [
+  {
+   "t": 2137.5,
+   "title": "Mail",
+   "text": "Your email has been sent"
+  }
+ ],
+ "call": 2141.2,
+ "callEnd": 2152.0
+}

@@ -129,7 +129,12 @@ export default function phone({ev}) {
     const blink = Math.floor(t * 2) % 2 === 0;
     const sent = [];
     let comp = '', pressed = null, kb = false, stats = 0, reveal = 0;
-    for (const m of ev.msgs) {
+    for (const m of ev.msgs || []) {
+      if (m.at !== undefined) {
+        // a message that simply goes out, no typing shown
+        if (t >= m.at) sent.push(m.text);
+        continue;
+      }
       if (t < m.keys[0][1] - 0.6) break;
       kb = true;
       const ty = typed(t, m.keys);
@@ -138,12 +143,15 @@ export default function phone({ev}) {
       if (t >= m.send) sent.push(m.text);
       else comp = t >= m.expand ? m.text : ty;
     }
-    if (t >= ev.stats) {
+    const toast = (ev.toasts || []).find((o) => t >= o.t && t < o.t + 2.6);
+    const toastK = toast ? Math.min(1, (t - toast.t) / 0.3, (toast.t + 2.6 - t) / 0.3) : 0;
+    const call = ev.call !== undefined && t >= ev.call && t < (ev.callEnd ?? 1e9) ? t - ev.call : -1;
+    if (ev.stats !== undefined && t >= ev.stats) {
       stats = Math.min(1, (t - ev.stats) / 0.6);
       reveal = t >= ev.reveal ? Math.min(1, (t - ev.reveal) / 0.8) : 0;
       kb = false;
     }
-    const key = [sent.join('|'), comp, pressed, kb, blink, stats.toFixed(2), reveal.toFixed(2)].join('#');
+    const key = [sent.join('|'), comp, pressed, kb, blink, stats.toFixed(2), reveal.toFixed(2), toast?.text, toastK.toFixed(2), call < 0 ? -1 : Math.floor(call * 4)].join('#');
     if (key === last) return;
     last = key;
     const x = cx;
@@ -234,6 +242,57 @@ export default function phone({ev}) {
       });
       x.fillStyle = '#2c333e';
       rr(x, 150, ky + 306, 300, 60, 10);
+      x.fill();
+    }
+    // a system banner dropping in from the top
+    if (toastK > 0) {
+      const ty = -130 + 170 * toastK;
+      x.fillStyle = '#e8ebf0';
+      rr(x, 24, ty, W - 48, 112, 26);
+      x.fill();
+      x.fillStyle = '#3a6fd8';
+      rr(x, 44, ty + 26, 60, 60, 14);
+      x.fill();
+      x.fillStyle = '#ffffff';
+      x.fillRect(56, ty + 42, 36, 26);
+      x.fillStyle = '#3a6fd8';
+      x.beginPath();
+      x.moveTo(56, ty + 42);
+      x.lineTo(74, ty + 58);
+      x.lineTo(92, ty + 42);
+      x.fill();
+      x.fillStyle = '#1a1c20';
+      x.font = '700 32px Inter, sans-serif';
+      x.fillText(toast.title, 124, ty + 52);
+      x.fillStyle = '#4a4e56';
+      x.font = '400 28px Inter, sans-serif';
+      x.fillText(toast.text, 124, ty + 90);
+    }
+    // the outgoing call
+    if (call >= 0) {
+      x.fillStyle = '#10241e';
+      x.fillRect(0, 0, W, H);
+      x.fillStyle = '#2c6e5a';
+      x.beginPath();
+      x.arc(W / 2, 360, 110, 0, Math.PI * 2);
+      x.fill();
+      x.fillStyle = '#eef4f0';
+      x.font = '600 52px Inter, sans-serif';
+      x.fillText('Brother', W / 2 - x.measureText('Brother').width / 2, 560);
+      x.fillStyle = '#9ab8ac';
+      x.font = '400 34px Inter, sans-serif';
+      const lbl = 'Calling' + '.'.repeat(1 + (Math.floor(call * 2) % 3));
+      x.fillText(lbl, W / 2 - x.measureText('Calling...').width / 2, 620);
+      // a ring pulsing round the avatar
+      const k = (call * 0.8) % 1;
+      x.strokeStyle = 'rgba(94,194,160,' + (1 - k) * 0.6 + ')';
+      x.lineWidth = 6;
+      x.beginPath();
+      x.arc(W / 2, 360, 110 + k * 70, 0, Math.PI * 2);
+      x.stroke();
+      x.fillStyle = '#d8423a';
+      x.beginPath();
+      x.arc(W / 2, H - 200, 64, 0, Math.PI * 2);
       x.fill();
     }
     // the statistics sheet sliding up over everything
