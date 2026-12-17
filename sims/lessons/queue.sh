@@ -26,8 +26,8 @@ assemble() { # lesson
   mkdir $d/assemble.lock 2>/dev/null || return 0
   if [ ! -f out/$1.mp4 ]; then
     ls $d/c*.mp4 | sort | sed "s|^|file '$PWD/|; s|$|'|" > $d/list.txt
-    ffmpeg -loglevel error -y -f concat -safe 0 -i $d/list.txt -c copy $d/silent.mp4 &&
-    ffmpeg -loglevel error -y -i $d/silent.mp4 -i public/$1.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart -shortest out/$1.tmp.mp4 &&
+    ffmpeg -nostdin -loglevel error -y -f concat -safe 0 -i $d/list.txt -c copy $d/silent.mp4 &&
+    ffmpeg -nostdin -loglevel error -y -i $d/silent.mp4 -i public/$1.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart -shortest out/$1.tmp.mp4 &&
     mv out/$1.tmp.mp4 out/$1.mp4 && echo "$(date +%T) DONE $1" >> $Q/log.txt
   fi
   rmdir $d/assemble.lock
@@ -40,7 +40,7 @@ worker() {
     [ -f $d/$c.mp4 ] && continue
     mkdir $d/lock-$c 2>/dev/null || continue
     echo "$(date +%T) start $L $A-$B" >> $Q/log.txt
-    if CHROMIUM=$CH nice node sims/capture.mjs $L --size 1920x1080 --dpr 1 --fps 30 --from $A --to $B --out $d/tmp-$c.mp4 > $d/$c.log 2>&1 \
+    if CHROMIUM=$CH nice node sims/capture.mjs $L --size 1920x1080 --dpr 1 --fps 30 --from $A --to $B --out $d/tmp-$c.mp4 < /dev/null > $d/$c.log 2>&1 \
       && ffprobe -v error $d/tmp-$c.mp4 >/dev/null 2>&1; then
       mv $d/tmp-$c.mp4 $d/$c.mp4; rm -rf $d/tmp-$c-frames
     else
