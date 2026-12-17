@@ -64,10 +64,10 @@ function lamp(len, glow = '#ffc46a') {
 
 /** A worshipper from behind. pose: 'stand' | 'sit' | 'dua' (sitting, hands raised). */
 export function worshipper({thobe = '#ece6da', cap = '#f1ece2', pose = 'sit'} = {}) {
-  const p = makePerson({coat: thobe, trousers: thobe, hair: '#1d1712', skin: '#8a6448'});
+  const p = makePerson({coat: thobe, trousers: thobe, hair: '#6e5040', skin: '#8a6448'});
   const {legL, legR, armL, armR, torso, head} = p.userData.limbs;
   // a white kufi on the back of the head
-  const kufi = new THREE.Mesh(new THREE.SphereGeometry(0.118, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.42), new THREE.MeshStandardMaterial({color: cap, roughness: 0.9}));
+  const kufi = new THREE.Mesh(new THREE.SphereGeometry(0.124, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.55), new THREE.MeshStandardMaterial({color: cap, roughness: 0.9}));
   kufi.position.y = 0.012;
   head.add(kufi);
   // a long garment: a cone from the waist down
@@ -103,7 +103,48 @@ export function worshipper({thobe = '#ece6da', cap = '#f1ece2', pose = 'sit'} = 
   return p;
 }
 
-export default function masjid() {
+/** A figure in congregational prayer, from behind; pose k: 0 standing (qiyam) … 1 bowing (ruku). */
+export function prayer({thobe = '#ece6da', cap = '#f1ece2'} = {}) {
+  const M = (c) => new THREE.MeshStandardMaterial({color: c, roughness: 0.92});
+  const g = new THREE.Group();
+  const robe = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.29, 0.96, 14), M(thobe));
+  robe.position.y = 0.48;
+  const upper = new THREE.Group();
+  upper.position.y = 0.94;
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.19, 0.36, 4, 10), M(thobe));
+  torso.position.y = 0.3;
+  torso.scale.set(1.08, 1, 0.74);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 10), M('#6e5040'));
+  head.position.y = 0.7;
+  head.scale.set(1, 1.12, 1.05);
+  const kufi = new THREE.Mesh(new THREE.SphereGeometry(0.124, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.6), M(cap));
+  kufi.position.y = -0.004;
+  head.add(kufi);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.1, 8), M('#8a6448'));
+  neck.position.y = 0.58;
+  upper.add(torso, head, neck);
+  const arm = (x) => {
+    const a = new THREE.Group();
+    a.position.set(x, 0.5, 0);
+    const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.052, 0.46, 3, 8), M(thobe));
+    m.position.y = -0.28;
+    a.add(m);
+    upper.add(a);
+    return a;
+  };
+  const aL = arm(-0.25), aR = arm(0.25);
+  g.add(robe, upper);
+  g.userData.pose = (k) => {
+    upper.rotation.x = 1.3 * k;
+    // qiyam: hands folded over the chest; ruku: hands down on the knees
+    aL.rotation.set(-0.95 * (1 - k) - 1.15 * k, 0, 0.55 * (1 - k) + 0.05 * k);
+    aR.rotation.set(-0.95 * (1 - k) - 1.15 * k, 0, -0.55 * (1 - k) - 0.05 * k);
+  };
+  g.userData.pose(0);
+  return g;
+}
+
+export default function masjid({jamaah = false} = {}) {
   const scene = new THREE.Scene();
   // ---------- exterior (around the origin, door faces -z toward the camera) ----------
   const ext = new THREE.Group();
@@ -293,6 +334,28 @@ export default function masjid() {
   const man = worshipper({pose: 'sit'});
   man.position.set(0.6, 0, 20);
   int.add(man);
+  // the congregation: rows behind an imam, all moving together
+  const rows = [];
+  if (jamaah) {
+    man.visible = false;
+    const imam = prayer({thobe: '#f4efe4'});
+    imam.position.set(0, 0, 22.6);
+    int.add(imam);
+    rows.push(imam);
+    const tones = ['#ece6da', '#e4dccb', '#d8d2c6', '#f0ebe0', '#c9c2b4', '#e8e2d4'];
+    let q = 7;
+    for (const z of [21.2, 20.2, 19.2, 18.2]) {
+      for (let x = -6.3; x <= 6.31; x += 0.7) {
+        q = (q * 16807) % 2147483647;
+        if (z < 18.5 && Math.abs(x) > 4.3) continue; // the back rows not yet full
+        const f = prayer({thobe: tones[q % tones.length], cap: q % 5 ? '#f1ece2' : '#e6dfcf'});
+        f.position.set(x, 0, z);
+        f.scale.setScalar(0.94 + (q % 9) * 0.015);
+        int.add(f);
+        rows.push(f);
+      }
+    }
+  }
   const dust = motes(260, [-10, 0.5, 0, 20, 7, 24], {size: 0.05, opacity: 0.45});
   int.add(dust);
   scene.add(int);
@@ -321,6 +384,16 @@ export default function masjid() {
       return {exp: 1.05};
     },
     // close behind the worshipper: a very slow push toward the mihrab light
+    // the congregation from behind the last row: a slow rise to see the rows and the imam
+    jamaahWide: (u, d, cam) => {
+      rig(cam, u, d, {pos: [[500, 1.6, 11.5], [500.4, 4.2, 9.5]], look: [[500, 1.2, 22], [500.2, 1.0, 23]], fov: [40, 42], drift: 0.1});
+      return {exp: 1.0};
+    },
+    // low along the back row, shoulder to shoulder, a slow truck
+    jamaahRow: (u, d, cam) => {
+      rig(cam, u, d, {pos: [[492.2, 1.7, 16.9], [493.4, 1.8, 17.0]], look: [[499, 1.0, 21.5], [500, 1.0, 21.8]], fov: [40, 38], drift: 0.04});
+      return {exp: 1.0};
+    },
     behind: (u, d, cam) => {
       rig(cam, u, d, {pos: [[499.4, 1.3, 16.4], [498.6, 1.45, 13.6]], look: [[500.6, 1.0, 25], [500.4, 1.4, 25]], fov: [34, 36], drift: 0.05});
       return {exp: 0.95};
@@ -331,11 +404,21 @@ export default function masjid() {
     shots,
     update(t, cam, shot) {
       sky.update(t, cam);
+      if (rows.length) {
+        // qiyam ~7 s, the imam bows and the rows follow a beat later, ruku ~4 s, rise
+        const c = t % 16;
+        rows.forEach((f, i) => {
+          const lag = i === 0 ? 0 : 0.35 + ((i * 7) % 5) * 0.05;
+          const x = c - lag;
+          const k = x < 7 ? 0 : x < 8.2 ? (x - 7) / 1.2 : x < 12 ? 1 : x < 13.2 ? 1 - (x - 12) / 1.2 : 0;
+          f.userData.pose(k * k * (3 - 2 * k));
+        });
+      }
       dust.userData.update(t);
       const inside = cam.position.x > 300;
       sky.mesh.visible = !inside;
       L.sun.intensity = inside ? 0 : 0.6;
-      L.hemi.intensity = inside ? 0.22 : 0.35;
+      L.hemi.intensity = inside ? (rows.length ? 0.55 : 0.22) : 0.35;
       scene.fog.density = inside ? 0 : 0.004;
     },
   };

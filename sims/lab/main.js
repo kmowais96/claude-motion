@@ -1,15 +1,13 @@
 import {film} from '../lessons/film.js';
-import house from '../lessons/sets/house.js';
-import desert from '../lessons/sets/desert.js';
-import deep from '../lessons/sets/deep.js';
-import cosmos from '../lessons/sets/cosmos.js';
-import palms from '../lessons/sets/palms.js';
+import masjid from '../lessons/sets/masjid.js';
+import paths from '../lessons/sets/paths.js';
+import fieldbook from '../lessons/sets/fieldbook.js';
 
-const T = [['cosmos', 'earth'], ['cosmos', 'heavens'], ['cosmos', 'sunMoon'], ['cosmos', 'sunrise'], ['palms', 'grove'], ['palms', 'dates'], ['palms', 'oasis'], ['house', 'mother'], ['dawn', 'dawn'], ['deep', 'descend']];
+const T = [['jm', 'jamaahWide'], ['jm', 'jamaahRow'], ['paths', 'many'], ['paths', 'oneWay'], ['paths', 'walker'], ['paths', 'prints'], ['fb', 'rock'], ['fb', 'pages'], ['fb', 'theory']];
 film({
-  end: T.length * 6,
+  end: T.length * 10,
   dis: 0.01,
-  shots: T.map(([s, n], i) => [i * 6, s, n, {cut: true}]),
-  buildSets: async () => ({house: house(), dawn: desert({mode: 'dawn'}), deep: deep(), cosmos: cosmos(), palms: palms()}),
+  shots: T.map(([s, n], i) => [i * 10, s, n, {cut: true}]),
+  buildSets: async () => ({jm: masjid({jamaah: true}), paths: paths(), fb: fieldbook()}),
   fade: () => 1,
 });
