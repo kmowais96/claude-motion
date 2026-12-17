@@ -1,0 +1,197 @@
+{
+ "duration": 327.2,
+ "end": 327.2,
+ "off": 6,
+ "audioEnd": 323.3,
+ "shots": [
+  {
+   "t": 0,
+   "end": 14.3,
+   "set": "masjid",
+   "shot": "dusk",
+   "toff": 0
+  },
+  {
+   "t": 14.3,
+   "end": 22.7,
+   "set": "study",
+   "shot": "shelves",
+   "toff": 0
+  },
+  {
+   "t": 22.7,
+   "end": 35.8,
+   "set": "house",
+   "shot": "garden",
+   "toff": 0
+  },
+  {
+   "t": 35.8,
+   "end": 49.1,
+   "set": "house",
+   "shot": "mother",
+   "toff": 0
+  },
+  {
+   "t": 49.1,
+   "end": 63.7,
+   "set": "house",
+   "shot": "cot",
+   "toff": 0
+  },
+  {
+   "t": 63.7,
+   "end": 75.4,
+   "set": "lamps",
+   "shot": "first",
+   "toff": 66.5
+  },
+  {
+   "t": 75.4,
+   "end": 81.3,
+   "set": "lamps",
+   "shot": "run",
+   "toff": 66.5
+  },
+  {
+   "t": 81.3,
+   "end": 90.9,
+   "set": "study",
+   "shot": "page",
+   "toff": 0
+  },
+  {
+   "t": 90.9,
+   "end": 98.3,
+   "set": "lamps",
+   "shot": "row",
+   "toff": 66.5
+  },
+  {
+   "t": 98.3,
+   "end": 110.4,
+   "set": "study",
+   "shot": "room",
+   "toff": 0
+  },
+  {
+   "t": 110.4,
+   "end": 119,
+   "set": "horizon",
+   "shot": "sunset",
+   "toff": 0
+  },
+  {
+   "t": 119,
+   "end": 132.9,
+   "set": "house",
+   "shot": "garden",
+   "toff": 99
+  },
+  {
+   "t": 132.9,
+   "end": 137,
+   "set": "dnight",
+   "shot": "stars",
+   "toff": 0
+  },
+  {
+   "t": 137,
+   "end": 147.8,
+   "set": "palms",
+   "shot": "dates",
+   "toff": 0
+  },
+  {
+   "t": 147.8,
+   "end": 158.6,
+   "set": "lantern",
+   "shot": "follow",
+   "toff": 0
+  },
+  {
+   "t": 158.6,
+   "end": 173.2,
+   "set": "masjid",
+   "shot": "behind",
+   "toff": 0
+  },
+  {
+   "t": 173.2,
+   "end": 189.7,
+   "set": "masjid",
+   "shot": "jamaahRow",
+   "toff": 0
+  },
+  {
+   "t": 189.7,
+   "end": 200.9,
+   "set": "palms",
+   "shot": "grove",
+   "toff": 0
+  },
+  {
+   "t": 200.9,
+   "end": 221.1,
+   "set": "lamps",
+   "shot": "row",
+   "toff": 66.5
+  },
+  {
+   "t": 221.1,
+   "end": 234.8,
+   "set": "horizon",
+   "shot": "ridgeWide",
+   "toff": 0
+  },
+  {
+   "t": 234.8,
+   "end": 243,
+   "set": "study",
+   "shot": "flame",
+   "toff": 0
+  },
+  {
+   "t": 243,
+   "end": 262.3,
+   "set": "phone",
+   "shot": "desk",
+   "toff": -1542.3
+  },
+  {
+   "t": 262.3,
+   "end": 281.6,
+   "set": "phone",
+   "shot": "angle",
+   "toff": -1542.3
+  },
+  {
+   "t": 281.6,
+   "end": 298.7,
+   "set": "phone",
+   "shot": "screen",
+   "toff": -1542.3
+  },
+  {
+   "t": 298.7,
+   "end": 303.3,
+   "set": "phone",
+   "shot": "desk",
+   "toff": -1542.3
+  },
+  {
+   "t": 303.3,
+   "end": 314.6,
+   "set": "phone",
+   "shot": "screen",
+   "toff": -1542.3
+  },
+  {
+   "t": 314.6,
+   "end": 327.2,
+   "set": "dawn",
+   "shot": "dawn",
+   "toff": 0
+  }
+ ]
+}

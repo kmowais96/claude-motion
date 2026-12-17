@@ -9,7 +9,8 @@ import {starfield} from './stars.js';
 
 const DUNE = (x, z) => {
   // long transverse dunes with sharp crests, plus a slow swell
-  const ph = (z * 0.018 + fbm(x * 0.004, z * 0.002) * 3.0) % 1;
+  const v = z * 0.018 + fbm(x * 0.004, z * 0.002) * 3.0;
+  const ph = v - Math.floor(v); // (a plain % 1 goes negative, and pow() of that is NaN)
   const crest = Math.pow(ph < 0.7 ? ph / 0.7 : (1 - ph) / 0.3, 1.6);
   return crest * 14 + fbm(x * 0.002 + 5, z * 0.002) * 30 - 18;
 };
@@ -42,12 +43,20 @@ export default function desert({mode = 'night'} = {}) {
   }
   const ground = new THREE.Mesh(g, sand);
   scene.add(ground);
+  // heights as the coarse mesh actually renders them (the formula's sharp crests
+  // fall between its 9 m vertices), so figure and cameras sit on visible sand
+  const ray = new THREE.Raycaster(), dn = new THREE.Vector3(0, -1, 0), o = new THREE.Vector3();
+  const meshH = (x, z) => {
+    ray.set(o.set(x, 500, z), dn);
+    const h = ray.intersectObject(ground)[0];
+    return h ? h.point.y : DUNE(x, z);
+  };
   // the figure on a crest, facing -z (toward the dawn sun), seen from behind
   const fz = -40, fx = 0;
   // find the local crest near (fx, fz)
   let best = fz, bh = -1e9;
   for (let z = fz - 30; z <= fz + 30; z += 0.5) {
-    const h = DUNE(fx, z);
+    const h = meshH(fx, z);
     if (h > bh) {
       bh = h;
       best = z;
@@ -69,7 +78,7 @@ export default function desert({mode = 'night'} = {}) {
   const M = man.position;
   // cameras ride the dunes: y is given above the sand under the camera
   const onSand = (cam, h) => {
-    cam.position.y = Math.max(cam.position.y, DUNE(cam.position.x, cam.position.z) + h);
+    cam.position.y = Math.max(cam.position.y, meshH(cam.position.x, cam.position.z) + h);
   };
 
   const shots = {
@@ -86,9 +95,8 @@ export default function desert({mode = 'night'} = {}) {
     },
     // dawn: a slow lateral truck along the dunes, the figure in dua on the crest
     dawn: (u, d, cam) => {
-      rig(cam, u, d, {pos: [[M.x - 3.5, M.y + 3.2, M.z + 7.5], [M.x - 1.2, M.y + 2.8, M.z + 8]], look: [[M.x, M.y + 1.2, M.z], [M.x + 0.5, M.y + 1.2, M.z]], fov: [30, 27], drift: 0.08});
-      onSand(cam, 1.6);
-      cam.lookAt(M.x + 0.5 * u / d, M.y + 1.4, M.z - 4);
+      rig(cam, u, d, {pos: [[M.x - 1.9, M.y + 0.8, M.z + 3.4], [M.x - 0.7, M.y + 0.78, M.z + 3.7]], look: [[M.x + 0.8, M.y + 0.62, M.z - 3], [M.x + 1.0, M.y + 0.62, M.z - 3]], fov: [34, 31], drift: 0.04});
+      onSand(cam, 0.5);
       return {exp: 1.0};
     },
     // dawn, close behind him: hands raised, the sun ahead

@@ -1,0 +1,63 @@
+{
+ "msgs": [
+  {
+   "keys": [
+    [
+     "j",
+     1826.5
+    ],
+    [
+     "z",
+     1827.0
+    ],
+    [
+     "k",
+     1827.4
+    ]
+   ],
+   "expand": 1828.6,
+   "send": 1830.0,
+   "text": "Jazakallahu khayran"
+  },
+  {
+   "keys": [
+    [
+     "a",
+     1831.7
+    ],
+    [
+     "s",
+     1832.0
+    ],
+    [
+     "a",
+     1832.15
+    ]
+   ],
+   "expand": 1832.7,
+   "send": 1834.6,
+   "text": "As-salamu alaykum wa rahmatullahi wa barakatuh"
+  },
+  {
+   "keys": [
+    [
+     "a",
+     1839.4
+    ],
+    [
+     "s",
+     1839.6
+    ],
+    [
+     "a",
+     1839.75
+    ]
+   ],
+   "expand": 1840.0,
+   "send": 1840.7,
+   "text": "As-salamu alaykum wa rahmatullahi wa barakatuh"
+  }
+ ],
+ "stats": 1843.8,
+ "reveal": 1853.2
+}
