@@ -1,0 +1,218 @@
+{
+ "duration": 224,
+ "end": 224,
+ "off": 6,
+ "audioEnd": 218.04,
+ "shots": [
+  {
+   "t": 0,
+   "end": 13.45,
+   "set": "cosmos",
+   "shot": "heavens",
+   "toff": 0
+  },
+  {
+   "t": 13.45,
+   "end": 20.95,
+   "set": "dnight",
+   "shot": "stars",
+   "toff": 0
+  },
+  {
+   "t": 20.95,
+   "end": 27.95,
+   "set": "dnight",
+   "shot": "witness",
+   "toff": 0
+  },
+  {
+   "t": 27.95,
+   "end": 30.45,
+   "set": "paths",
+   "shot": "many",
+   "toff": 0
+  },
+  {
+   "t": 30.45,
+   "end": 38.45,
+   "set": "lanen",
+   "shot": "lane",
+   "toff": 0
+  },
+  {
+   "t": 38.45,
+   "end": 44.55,
+   "set": "study",
+   "shot": "room",
+   "toff": 0
+  },
+  {
+   "t": 44.55,
+   "end": 52.85,
+   "set": "lanen",
+   "shot": "door",
+   "toff": 0
+  },
+  {
+   "t": 52.85,
+   "end": 60.75,
+   "set": "study",
+   "shot": "page",
+   "toff": 0
+  },
+  {
+   "t": 60.75,
+   "end": 65.65,
+   "set": "horizon",
+   "shot": "ridgeWide",
+   "toff": 0
+  },
+  {
+   "t": 65.65,
+   "end": 73.15,
+   "set": "river",
+   "shot": "valley",
+   "toff": 0
+  },
+  {
+   "t": 73.15,
+   "end": 78.95,
+   "set": "lamps",
+   "shot": "first",
+   "toff": 73.15000000000009
+  },
+  {
+   "t": 78.95,
+   "end": 86.45,
+   "set": "paths",
+   "shot": "oneWay",
+   "toff": 0
+  },
+  {
+   "t": 86.45,
+   "end": 90.65,
+   "set": "caravan",
+   "shot": "line",
+   "toff": 0
+  },
+  {
+   "t": 90.65,
+   "end": 103.95,
+   "set": "masjid",
+   "shot": "hall",
+   "toff": 0
+  },
+  {
+   "t": 103.95,
+   "end": 112.75,
+   "set": "hourglass",
+   "shot": "desk",
+   "toff": -96.04999999999973
+  },
+  {
+   "t": 112.75,
+   "end": 118.95,
+   "set": "cosmos",
+   "shot": "heavens",
+   "toff": 0
+  },
+  {
+   "t": 118.95,
+   "end": 128.15,
+   "set": "ddawn",
+   "shot": "dawn",
+   "toff": 0
+  },
+  {
+   "t": 128.15,
+   "end": 133.35,
+   "set": "masjid",
+   "shot": "jamaahWide",
+   "toff": 0
+  },
+  {
+   "t": 133.35,
+   "end": 146.25,
+   "set": "masjid",
+   "shot": "dusk",
+   "toff": 0
+  },
+  {
+   "t": 146.25,
+   "end": 151.45,
+   "set": "lamps",
+   "shot": "run",
+   "toff": 126.25
+  },
+  {
+   "t": 151.45,
+   "end": 154.05,
+   "set": "palms",
+   "shot": "dates",
+   "toff": 0
+  },
+  {
+   "t": 154.05,
+   "end": 165.25,
+   "set": "ddawn",
+   "shot": "duaClose",
+   "toff": 0
+  },
+  {
+   "t": 165.25,
+   "end": 174.45,
+   "set": "ddawn",
+   "shot": "dawn",
+   "toff": 0
+  },
+  {
+   "t": 174.45,
+   "end": 181.55,
+   "set": "masjid",
+   "shot": "jamaahRow",
+   "toff": 0
+  },
+  {
+   "t": 181.55,
+   "end": 187.05,
+   "set": "dnight",
+   "shot": "stars",
+   "toff": 0
+  },
+  {
+   "t": 187.05,
+   "end": 192.35,
+   "set": "lanen",
+   "shot": "door",
+   "toff": 0
+  },
+  {
+   "t": 192.35,
+   "end": 196.55,
+   "set": "masjid",
+   "shot": "rows",
+   "toff": 0
+  },
+  {
+   "t": 196.55,
+   "end": 201.55,
+   "set": "caravan",
+   "shot": "line",
+   "toff": 0
+  },
+  {
+   "t": 201.55,
+   "end": 208.45,
+   "set": "horizon",
+   "shot": "sunsetHigh",
+   "toff": 0
+  },
+  {
+   "t": 208.45,
+   "end": 224,
+   "set": "masjid",
+   "shot": "approach",
+   "toff": 0
+  }
+ ]
+}
