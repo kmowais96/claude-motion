@@ -1,0 +1,180 @@
+{
+ "title": "One drop (director skill test piece)",
+ "channel": "tazkiyyah",
+ "idea": "A small deed kept every day changes you the way one drop a day hollows stone, and Allah loves the deed that lasts, even if small.",
+ "feel": "from 'my small deeds don't count' to 'I'll pick one and keep it'",
+ "send_to": "a friend who keeps restarting big goals: 'this is us. pick one small thing and keep it.'",
+ "audience": "English-speaking Muslim youth, 15-35",
+ "format": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "duration": 20.6
+ },
+ "world": "a dark limestone cave seen from the side: a stalactite drips onto a boulder, a shaft of daylight comes in from an opening at the top left",
+ "hero_object": "the drop and the boulder it falls on: the boulder's top goes from smooth and dry to a deep basin full of water that catches the light",
+ "contrast": {
+  "before": "one drop, a dry splash, no mark; cold slate light, the shaft off to the side; one dry tick and a long empty reverb",
+  "after": "a deep basin full of water glowing gold, caustic light dancing on the cave wall; a deep plunk with weight, the room alive"
+ },
+ "key_light": "daylight shaft from an opening at the top left, warm (#ffd9a0), raking down to the right; it swings with the passing days and lands on the basin at the hero",
+ "palette": {
+  "dominant": "#18212b",
+  "secondary": "#4a5563",
+  "accent": "#f2b84b",
+  "text": "#f3ede2",
+  "emphasis": "#f2b84b"
+ },
+ "fonts": {
+  "setup": "Inter SemiBold",
+  "payoff": "EB Garamond Italic",
+  "label": "DejaVu Sans Mono"
+ },
+ "motifs": [
+  "drop",
+  "day counter",
+  "light shaft"
+ ],
+ "hero_moment": 11.5,
+ "sources": [
+  {
+   "what": "The most beloved deeds to Allah are the most constant, even if small.",
+   "ref": "Sahih al-Bukhari 6464; Sahih Muslim 783",
+   "grading": "agreed upon (sahih)",
+   "link": "https://sunnah.com/bukhari:6464"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0.0,
+   "dur": 2.4,
+   "act": "hook",
+   "intensity": 8,
+   "caption": "One drop does *nothing.*",
+   "picture": "frame 0: the cave, a drop already swelling on the stalactite tip, the dry boulder below; the drop falls and splashes; the stone is unchanged",
+   "movement": "anticipation: the drop swells and stretches 25% at the tip over 0.9 s, releases at 0.62 s, falls under gravity stretching with speed, lands at 1.0 s; splash crown of 8 droplets on parabolic arcs; a dark wet spot fades over 1.2 s",
+   "light": "cold and dim: the shaft rakes the far wall, a stop off the boulder; tiny rim light on the boulder's top left edge",
+   "camera": "starts tight and high on the drop (zoom 1.10, 95 px up) and is already moving at frame 0: eases back and down to the wide over 1.2 s, settling as the splash lands",
+   "sound": "cave room tone from frame 0; one dry drip tick with a 1.4 s cave tail on the landing",
+   "type": "setup 'One drop does' in Inter at 78 px is on screen at frame 0; the payoff 'nothing.' lands on the splash at 1.0 s in Garamond italic, grey: nothing earns gold yet",
+   "transition": "the next drop starts swelling as the wet spot fades",
+   "hits": [
+    1.0
+   ]
+  },
+  {
+   "t": 2.4,
+   "dur": 2.4,
+   "act": "repeat",
+   "intensity": 4,
+   "caption": "Do it *every day.*",
+   "picture": "drops land at 2.9 and 3.9 s; a mono day counter appears beside the boulder and ticks DAY 1, DAY 2, DAY 3 on each landing",
+   "movement": "drops on a steady rhythm; each counter tick pops 6% and settles in 6 frames",
+   "light": "same cold light; each splash flashes a 4% highlight",
+   "camera": "holds the wide frame, drift continues",
+   "sound": "a drip tick on each landing, a soft mono tick on the counter",
+   "type": "caption swaps by mask-up; 'every day.' in the gold italic: the deed that lasts is what gold means",
+   "transition": "the shaft begins to swing: days start passing",
+   "hits": [
+    2.9,
+    3.9
+   ]
+  },
+  {
+   "t": 4.8,
+   "dur": 2.6,
+   "act": "time-lapse",
+   "intensity": 6,
+   "caption": "For *months.*",
+   "picture": "time-lapse: the light shaft sweeps across the cave once per day, faster and faster; drops blur into a rhythm; the counter runs 3 to 180; a shallow dip appears in the boulder's top",
+   "movement": "counter counts with ease-in (accelerating); basin depth eases in from 0 to 25 px; drops on an accelerating schedule",
+   "light": "the shaft sweeps left to right with each day, warming from slate to amber; the cave brightens a little each pass",
+   "camera": "push-in starts toward the basin: 1.00 to 1.03 over this beat, ease-in-out",
+   "sound": "drips accelerate into a patter, each one quieter and pitch-varied; a soft filtered-noise rush rises under them",
+   "type": "'months.' gold italic; the counter in mono, tabular",
+   "transition": "the sweep keeps accelerating straight into years"
+  },
+  {
+   "t": 7.4,
+   "dur": 2.4,
+   "act": "time-lapse",
+   "intensity": 7,
+   "caption": "For *years.*",
+   "picture": "the sweeps blur into a flicker of days; the counter runs 180 to 3,650; the dip deepens into a basin and starts to hold water",
+   "movement": "basin eases from 25 to 70 px deep; counter accelerates; water level rises in the basin",
+   "light": "flicker of day and night across the cave, ending warm",
+   "camera": "push-in continues 1.03 to 1.06",
+   "sound": "patter at its densest, the rush rising to its peak, cut hard at 9.8 s",
+   "type": "'years.' gold italic",
+   "transition": "everything stops on DAY 3,650"
+  },
+  {
+   "t": 9.8,
+   "dur": 1.2,
+   "act": "silence",
+   "intensity": 2,
+   "hold": true,
+   "caption": "",
+   "picture": "the counter frozen on DAY 3,650; the basin full and still; one last drop swells on the tip",
+   "movement": "hold: everything freezes except the last drop swelling and stretching at the tip (a 1.2 s wind-up)",
+   "light": "the cave dims a stop; the shaft has swung just past the basin",
+   "camera": "push-in creeps 1.06 to 1.07",
+   "sound": "silence: the patter and the rush cut out on the same frame; room tone drops 20 dB",
+   "type": "hold: no caption, only the frozen counter, which pulses gold once as it lands",
+   "transition": "the drop lets go"
+  },
+  {
+   "t": 11.0,
+   "dur": 2.4,
+   "act": "hero",
+   "intensity": 10,
+   "caption": "The stone *gives way.*",
+   "picture": "the last drop falls into the full basin; the light shaft swings onto it; the water glows gold and throws dancing caustics onto the cave wall; rings spread across the surface",
+   "movement": "drop falls 0.4 s and lands at 11.5 s; splash column then surface waves that keep travelling after the drop is gone and settle over 1.5 s (follow-through); caustics shimmer and settle",
+   "light": "the basin becomes the one bright spot, a stop over everything else; the payoff word turns gold in the same frame; wall caustics bloom",
+   "camera": "push-in lands at 1.08 on the basin; on the hit a 1.8% kick that rings out in 0.4 s, the stone taking the blow",
+   "sound": "a deep plunk into water with a low 70 Hz thump for weight, the room tone swelling back in",
+   "type": "'The stone' at 11.0 s, 'gives way.' lands on the hit at 11.5 s in gold, underline draws 0.12 s after the words land, over 0.4 s",
+   "transition": "the camera eases back to make room for the source",
+   "hits": [
+    11.5
+   ]
+  },
+  {
+   "t": 13.4,
+   "dur": 4.8,
+   "act": "source",
+   "intensity": 4,
+   "caption": "The most beloved deeds to Allah are the most *constant*, even if small.",
+   "picture": "the glowing basin below; the hadith in the caption zone with its reference underneath; a new drop falls into the basin every 1.6 s",
+   "movement": "pull-back 1.08 to 1.04; drops keep their slow rhythm; rings breathe on the surface",
+   "light": "steady warm key on the basin, wall caustics drifting",
+   "camera": "eases back 4% over 1.5 s, then holds with drift",
+   "sound": "a soft water plip on each drop, room tone",
+   "type": "three lines, Inter with 'constant' in the gold italic; mono footnote SAHIH AL-BUKHARI 6464 · SAHIH MUSLIM 783 fades in 0.4 s later",
+   "transition": "the counter returns as the CTA begins",
+   "hits": [
+    14.6,
+    16.2
+   ],
+   "hold": true
+  },
+  {
+   "t": 18.2,
+   "dur": 2.4,
+   "act": "cta",
+   "intensity": 5,
+   "caption": "Pick one small deed. *Start tonight.*",
+   "picture": "the day counter resets to DAY 1 in gold; a new drop swells on the tip; @TheTazkiyyahGuide under the caption",
+   "movement": "counter flips back to DAY 1 with a 6% pop; the new drop swells (the loop back to frame 0)",
+   "light": "the shaft eases back off the basin toward its opening position",
+   "camera": "eases back up and in toward the new drop (1.00 to 1.10, ease-in) so the last frame matches frame 0 and the reel loops",
+   "sound": "a single drip tick at 19.6 s, room tone through to the last frame",
+   "type": "'Start tonight.' gold italic; handle in mono at 70% opacity",
+   "transition": "the last frame matches frame 0's drop on the tip, so the reel loops",
+   "hits": [
+    19.6
+   ]
+  }
+ ]
+}
