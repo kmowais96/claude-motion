@@ -128,6 +128,13 @@ You cannot watch the film, so measure it and look at frames.
 | Rhythm | intensity rises, dips, peaks at the hero, resolves | monotone, or everything at 10 |
 | Send and CTA | an obvious person to send it to; CTA is a motif's last state | "follow for more" pasted on |
 
+**Voice plus effects** (learned on the One drop voice cut, `examples/one-drop/README.md`):
+
+- Give every designed hit its own air: at least 0.15 s clear of a word on both sides. A drip wedged into an 80 ms gap between two words fuses with them and nobody hears it. Cut the take into lines and move the line, not the hit.
+- Place each effect on the first frame that draws the event (`ceil(t * fps) / fps`), not on the physical time between frames. Sound slightly late reads as real; sound early reads as wrong.
+- Check each stock or generated effect's spectrum. An impact that lives under 400 Hz disappears on a phone speaker: stack a take with 1–3 kHz content (splash, bubble, click) on the same transient.
+- Short hits (drips, ticks, impacts) need peaks within 0 to 4 dB of the voice's peaks to read as events at all; being short, their loudness still sits well over 6 dB under the voice. The bed sits 18–24 dB under the voice and ducks 6 dB more while it speaks. Ride a line in a hush 3 dB down so the hit after it is the loudest thing in the beat.
+
 `scan.py` cannot judge meaning, taste, whether a line lands, Arabic correctness or how the voice sounds. Say plainly what you could not check, and where (for example: "listen at 0:15, a cut sits there").
 
 ## 7. House rules: The Tazkiyyah Guide

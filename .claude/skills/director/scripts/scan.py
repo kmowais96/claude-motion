@@ -212,7 +212,10 @@ def onsets(x, sr=16000):
     med = np.array([np.median(flux[max(0, i - w):i + w + 1]) for i in range(len(flux))])
     mad = np.array([np.median(np.abs(flux[max(0, i - w):i + w + 1] - med[i])) for i in range(len(flux))])
     idx = peaks(flux, np.maximum(med + 3.0 * mad * 1.4826, 0.06), int(0.08 / dt))
-    return [(round(i * dt, 3), round(float(flux[i]), 3)) for i in idx], flux, dt
+    # flux peaks when a transient reaches the steepest part of the Hann window, 3/4 of the way in;
+    # frame i starts at i*dt, so add that lag or every onset reads ~48 ms early
+    lag = 0.75 * n / sr
+    return [(round(i * dt + lag, 3), round(float(flux[i]), 3)) for i in idx], flux, dt
 
 
 def sound(path, dur):
