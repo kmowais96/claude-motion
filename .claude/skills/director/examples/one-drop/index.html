@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>One drop</title>
+<style>
+@font-face{font-family:I;src:url(fonts/Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:G;src:url(fonts/eb-garamond-latin-600-italic.woff2);font-weight:600;font-style:italic}
+@font-face{font-family:M;src:url(fonts/DejaVuSansMono.ttf)}
+@font-face{font-family:A;src:url(fonts/amiri-arabic-400-normal.woff2)}
+html,body{margin:0;background:#000}
+canvas{display:block;height:100vh;width:auto;margin:0 auto}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="direction.js"></script>
+<script>
+// One drop. Every time, colour and beat comes from direction.json (loaded as direction.js).
+// render(t) is a pure function of t: no clocks, no Math.random.
+const D = window.D, W = D.format.w, H = D.format.h, DUR = D.format.duration;
+window.DUR = DUR;
+const P = D.palette, KEY = '#ffd9a0';
+const beats = D.beats, beat = (act, i = 0) => beats.filter(b => b.act === act)[i];
+const B = { hook: beat('hook'), rep: beat('repeat'), tl1: beat('time-lapse', 0), sil: beat('silence'),
+            hero: beat('hero'), src: beat('source'), cta: beat('cta') };
+const end = b => b.t + b.dur, HERO = D.hero_moment;
+
+// ---------- curves and helpers (references/lanes.md §0)
+const bezier = (x1, y1, x2, y2) => t => {
+  let a = 0, b = 1, x, m;
+  for (let i = 0; i < 24; i++) { m = (a + b) / 2;
+    x = 3*(1-m)*(1-m)*m*x1 + 3*(1-m)*m*m*x2 + m*m*m; x < t ? a = m : b = m; }
+  return 3*(1-m)*(1-m)*m*y1 + 3*(1-m)*m*m*y2 + m*m*m;
+};
+const easeOut = bezier(0.16, 1, 0.3, 1), easeIn = bezier(0.6, 0, 0.9, 0.35);
+const easeInOut = bezier(0.65, 0, 0.35, 1), lin = x => x;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, u) => a + (b - a) * u;
+const prog = (t, t0, t1, e = easeOut) => e(clamp((t - t0) / (t1 - t0)));
+const rand = i => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mixc = (a, b, u) => { const A = hex(a), Bc = hex(b);
+  return '#' + A.map((v, i) => Math.round(lerp(v, Bc[i], clamp(u))).toString(16).padStart(2, '0')).join(''); };
+const rgba = (h, a) => { const c = hex(h); return `rgba(${c[0]},${c[1]},${c[2]},${clamp(a)})`; };
+const keys = (t, K) => { if (t <= K[0][0]) return K[0][1];
+  for (let i = 1; i < K.length; i++) if (t <= K[i][0])
+    return lerp(K[i-1][1], K[i][1], easeInOut(clamp((t - K[i-1][0]) / (K[i][0] - K[i-1][0]))));
+  return K[K.length - 1][1]; };
+
+// ---------- world geometry
+const TIP = { x: 600, y: 688 }, OPEN = { x: 30, y: 140 }, BX = 600, FLOOR = 1450;
+const REST = 215, PAST = 770;          // where the light footprint sits at rest, and just past the basin
+const DMAX = 70, FALL = 0.38, DAYS_END = 3650;
+
+// days counter and basin depth share one curve: slow start, then the years pile up
+function growth(t) {
+  if (t < B.tl1.t) return 0; if (t >= B.sil.t) return 1;
+  const u = (t - B.tl1.t) / (B.sil.t - B.tl1.t), c = 8;
+  return (u - (1 - Math.exp(-c * u)) / c) / (1 - (1 - Math.exp(-c)) / c);
+}
+function days(t) {
+  if (t >= B.cta.t) return 1;
+  if (t >= B.tl1.t) return Math.exp(Math.log(3) + (Math.log(DAYS_END) - Math.log(3)) * growth(t));
+  return 1 + B.rep.hits.filter(h => t >= h).length;
+}
+function state(t) {
+  const g = growth(t), d = DMAX * Math.pow(g, 1.15), hw = 40 + 1.9 * d;
+  const fill = easeInOut(clamp((g - 0.38) / 0.55));
+  const s = { g, d, hw, fill };
+  s.level = topY(BX, s) - fill * d * 0.86;
+  return s;
+}
+function topY(x, s) {
+  let y = 1118 + 7 * ((x - 610) / 210) ** 2;
+  const k = (x - BX) / s.hw;
+  if (s.d > 0 && Math.abs(k) < 1) y += s.d * Math.pow(1 - k * k, 1.5);
+  return y;
+}
+const surfaceY = (x, s) => (x > 410 && x < 810) ? topY(x, s) : FLOOR;
+
+// ---------- drops: every landing is a planned hit or a time-lapse beat
+const drops = [];
+function addDrop(land, swell, kind) {
+  const prev = drops[drops.length - 1];
+  const rel = land - FALL, s0 = Math.max(rel - swell, prev ? prev.rel + 0.03 : -9);
+  const st = state(land), wet = st.fill > 0.06;
+  drops.push({ land, rel, s0, sw: rel - s0, kind, wet, y: wet ? st.level : topY(BX, st) });
+}
+addDrop(B.hook.hits[0], 0.92, 'dry');
+B.rep.hits.forEach(h => addDrop(h, 0.9, 'dry'));
+for (let L = B.tl1.t + 0.15, iv = 0.62; L <= B.sil.t - 0.2; L += iv, iv = Math.max(0.06, iv * 0.83)) addDrop(L, Math.min(0.6, iv * 0.8), 'tl');
+addDrop(HERO, HERO - FALL - B.sil.t, 'hero');                 // the wind-up fills the silence
+B.src.hits.forEach(h => addDrop(h, 0.8, 'plip'));
+B.cta.hits.forEach(h => addDrop(h, 0.8, 'plip'));
+const LOOP = { land: Infinity, rel: Infinity, s0: DUR + drops[0].s0, sw: drops[0].sw, kind: 'loop' };
+const SPL = { dry: [8, 300, 0, 0], tl: [4, 210, 35, 0.25], plip: [8, 320, 60, 0.32], hero: [14, 520, 150, 0.5] };
+const WAVE = { tl: [2.2, 2.6, 1.4], plip: [4.5, 1.6, 2.6], hero: [10, 1.15, 3.2] };   // amplitude, decay, life
+
+// ---------- light, exposure, camera: keyed from the beat sheet
+function light(t) {
+  const t0 = B.tl1.t, t1 = B.sil.t;
+  if (t < t0) return { xs: REST, I: 0.45, s: 0, warm: 0, sm: 0 };
+  if (t < t1) {
+    const k = t - t0, p0 = (REST + 150) / 1400 * 0.7;
+    const phi = p0 + 0.55 * k + 0.9 * Math.pow(k, 2.2), p = phi - Math.floor(phi);
+    const day = p < 0.7, xs = day ? -150 + 1400 * p / 0.7 : 1250;
+    const Id = day ? 0.62 * Math.pow(Math.sin(Math.PI * p / 0.7), 0.8) : 0.04;
+    return { xs, I: lerp(0.45, Id, prog(t, t0, t0 + 0.5)), s: prog(t, t0 + 0.9, t0 + 1.7, easeInOut),
+             warm: prog(t, t0, t1, easeIn), sm: 0.45 + 0.2 * prog(t, t0, t1, lin) + 0.04 * Math.sin(t * 13.8) };
+  }
+  if (t < end(B.sil)) return { xs: PAST, I: 0.42, s: 0, warm: 1, sm: 0 };
+  if (t < HERO) { const u = prog(t, end(B.sil) + 0.05, HERO, easeInOut);
+    return { xs: lerp(PAST, BX, u), I: lerp(0.42, 0.62, u), s: 0, warm: 1, sm: 0 }; }
+  const bl = Math.exp(-(t - HERO) * 2.2), back = prog(t, B.cta.t, DUR, easeInOut);
+  return { xs: lerp(BX + 6 * Math.sin(t * 0.7), REST, back),
+           I: lerp(lerp(1, 0.9, prog(t, B.src.t, B.src.t + 1)), 0.45, back) + 0.35 * bl,
+           s: 0, warm: 1 - back, sm: 0 };
+}
+const basinLight = L => L.I * Math.exp(-(((L.xs - BX) / 150) ** 2)) * (1 - L.s) + L.s * L.sm * 0.3;
+const expo = t => keys(t, [[0, 0.8], [B.tl1.t, 0.8], [B.sil.t - 0.001, 0.92], [B.sil.t + 0.15, 0.62],
+  [end(B.sil), 0.62], [HERO - 0.01, 0.74], [HERO + 0.25, 1], [B.src.t, 1], [B.src.t + 1, 0.95], [B.cta.t, 0.95], [DUR, 0.8]]);
+function cam(t) {
+  const k = (1 - easeOut(clamp(t / 1.2))) + easeIn(prog(t, B.cta.t + 0.4, DUR, lin));
+  const kick = t >= HERO ? 0.018 * Math.exp(-(t - HERO) * 5) * Math.cos((t - HERO) * 18) : 0;   // the stone takes the hit
+  let z = 1 + 0.1 * k + kick + 0.06 * prog(t, B.tl1.t, B.sil.t, easeInOut) + 0.01 * prog(t, B.sil.t, end(B.sil), lin)
+        + 0.01 * prog(t, end(B.sil), HERO + 0.45, easeOut)
+        - 0.04 * prog(t, B.src.t, B.src.t + 1.5, easeInOut) - 0.04 * prog(t, B.cta.t, DUR, easeInOut);
+  return { z, x: 18 * Math.sin(2 * Math.PI * t / DUR), y: 5 * Math.sin(2 * Math.PI * 2 * t / DUR) - 95 * k };
+}
+const FX = BX, FY = 1110;
+function applyCam(g, c, depth) {
+  const s = 1 + (c.z - 1) * depth;
+  g.translate(FX, FY); g.scale(s, s); g.translate(-FX - c.x * depth, -FY - c.y * depth);
+}
+
+// ---------- static layers, drawn once
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const M = 120, bg = mk(W + 2 * M, H + 2 * M), rock = mk(W + 2 * M, H + 2 * M), fg = mk(W + 2 * M, H + 2 * M);
+function noise(g, x, y, w, h, cw, ch, alpha, seed, light = P.text) {   // smooth mottling: tiny random canvas, stretched
+  const c = mk(cw, ch), n = c.getContext('2d'), im = n.createImageData(cw, ch), L = hex(light);
+  for (let i = 0; i < cw * ch; i++) { const r = rand(i * 1.37 + seed), up = r > 0.5;
+    im.data.set([...(up ? L : [0, 0, 0]), 255 * alpha * Math.abs(r - 0.5) * 2], i * 4); }
+  n.putImageData(im, 0, 0); g.save(); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(c, x, y, w, h); g.restore();
+}
+const DARK = mixc(P.dominant, '#000000', 0.55), ROCK = mixc(P.secondary, P.dominant, 0.62);
+function buildStatic() {
+  let g = bg.getContext('2d'); g.translate(M, M);
+  let gr = g.createLinearGradient(0, -M, 0, H + M);
+  gr.addColorStop(0, DARK); gr.addColorStop(0.4, P.dominant);
+  gr.addColorStop(0.6, mixc(P.dominant, P.secondary, 0.16)); gr.addColorStop(1, DARK);
+  g.fillStyle = gr; g.fillRect(-M, -M, W + 2 * M, H + 2 * M);
+  noise(g, -M, -M, W + 2 * M, H + 2 * M, 14, 24, 0.22, 1, P.secondary);
+  noise(g, -M, -M, W + 2 * M, H + 2 * M, 45, 80, 0.16, 2, P.secondary);
+  noise(g, -M, -M, W + 2 * M, H + 2 * M, 160, 280, 0.08, 3, P.secondary);
+  g.lineCap = 'round';
+  for (let i = 0; i < 14; i++) {                       // strata
+    const y0 = 300 + i * 82 + rand(i + 40) * 40;
+    g.strokeStyle = rgba(i % 3 ? '#000000' : P.secondary, 0.07 + rand(i) * 0.06); g.lineWidth = 2 + rand(i + 3) * 5;
+    g.beginPath(); for (let x = -M; x <= W + M; x += 40) g.lineTo(x, y0 + 18 * Math.sin(x * 0.004 + i) + 7 * Math.sin(x * 0.013 + i * 2)); g.stroke();
+  }
+  // ceiling with the opening top left
+  g.fillStyle = DARK; g.beginPath(); g.moveTo(-M, -M); g.lineTo(W + M, -M);
+  for (let x = W + M; x >= -M; x -= 30) {
+    const open = Math.exp(-(((x - OPEN.x) / 75) ** 2));
+    g.lineTo(x, 230 + 40 * Math.sin(x * 0.013) + 26 * rand(x) - 190 * open);
+  }
+  g.closePath(); g.fill();
+  [[330, 120], [820, 170], [960, 90], [455, 70], [740, 60]].forEach(([x, l], i) => {   // small stalactites
+    g.fillStyle = DARK; g.beginPath(); g.moveTo(x - 26 - 10 * rand(i), 220); g.quadraticCurveTo(x - 6, 220 + l * 0.7, x, 220 + l);
+    g.quadraticCurveTo(x + 6, 220 + l * 0.7, x + 24 + 10 * rand(i + 7), 220); g.fill();
+  });
+  // the stalactite: left edge faces the opening, so it gets the rim
+  const L = [], R = [];
+  for (let i = 0; i <= 14; i++) { const u = i / 14, y = lerp(170, TIP.y, u), w = 110 * Math.pow(1 - u, 0.85) + 5;
+    L.push([TIP.x - w + 10 * Math.sin(i * 1.7) * (1 - u), y]); R.push([TIP.x + w * 0.85 + 8 * Math.sin(i * 2.3) * (1 - u), y]); }
+  g.beginPath(); L.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); R.reverse().forEach(([x, y]) => g.lineTo(x, y)); g.closePath();
+  gr = g.createLinearGradient(TIP.x - 100, 0, TIP.x + 100, 0);
+  gr.addColorStop(0, mixc(ROCK, P.dominant, 0.3)); gr.addColorStop(1, DARK);
+  g.fillStyle = gr; g.fill();
+  g.strokeStyle = rgba(KEY, 0.13); g.lineWidth = 3; g.beginPath(); L.forEach(([x, y], i) => i ? g.lineTo(x + 2, y) : g.moveTo(x + 2, y)); g.stroke();
+  // floor and pebbles
+  gr = g.createLinearGradient(0, FLOOR - 30, 0, H + M); gr.addColorStop(0, mixc(P.dominant, P.secondary, 0.1)); gr.addColorStop(1, DARK);
+  g.fillStyle = gr; g.beginPath(); g.moveTo(-M, H + M);
+  for (let x = -M; x <= W + M; x += 40) g.lineTo(x, FLOOR + 14 * Math.sin(x * 0.01) + 8 * rand(x + 3)); g.lineTo(W + M, H + M); g.fill();
+  for (let i = 0; i < 70; i++) { g.fillStyle = rgba(i % 2 ? P.secondary : '#000000', 0.25);
+    g.beginPath(); g.ellipse(rand(i + 200) * W, FLOOR + 30 + rand(i + 300) * 400, 4 + rand(i) * 14, 2 + rand(i) * 5, 0, 0, 7); g.fill(); }
+
+  // boulder texture, clipped per frame to the boulder's live outline
+  g = rock.getContext('2d'); g.translate(M, M);
+  g.fillStyle = ROCK; g.fillRect(-M, -M, W + 2 * M, H + 2 * M);
+  gr = g.createLinearGradient(0, 1100, 0, 1900); gr.addColorStop(0, rgba(P.text, 0.06)); gr.addColorStop(0.25, rgba('#000000', 0)); gr.addColorStop(1, rgba('#000000', 0.55));
+  g.fillStyle = gr; g.fillRect(-M, -M, W + 2 * M, H + 2 * M);
+  gr = g.createLinearGradient(280, 0, 980, 0); gr.addColorStop(0, rgba(P.text, 0.03)); gr.addColorStop(1, rgba('#000000', 0.4));
+  g.fillStyle = gr; g.fillRect(-M, -M, W + 2 * M, H + 2 * M);
+  noise(g, 150, 1080, 960, 860, 12, 11, 0.16, 4, P.secondary);
+  noise(g, 150, 1080, 960, 860, 40, 36, 0.11, 5, P.secondary);
+  noise(g, 150, 1080, 960, 860, 150, 135, 0.08, 6, P.secondary);
+  g.strokeStyle = rgba('#000000', 0.35); g.lineWidth = 2;
+  for (let i = 0; i < 9; i++) { let x = 330 + rand(i + 90) * 580, y = 1180 + rand(i + 91) * 500; g.beginPath(); g.moveTo(x, y);
+    for (let k = 0; k < 6; k++) { x += (rand(i * 9 + k) - 0.5) * 50; y += 18 + rand(i * 7 + k) * 30; g.lineTo(x, y); } g.stroke(); }
+  for (let i = 0; i < 2200; i++) { g.fillStyle = rgba(i % 2 ? P.text : '#000000', 0.08 + rand(i + 33) * 0.1);
+    g.fillRect(170 + rand(i + 400) * 920, 1110 + rand(i + 800) * 800, 1.5, 1.5); }
+
+  // foreground rocks, parallax depth 1.6
+  g = fg.getContext('2d'); g.translate(M, M); g.fillStyle = mixc(DARK, '#000000', 0.5);
+  const crag = (pts, seed) => { g.beginPath(); pts.forEach(([x, y], i) => {
+      if (!i) return g.moveTo(x, y); const [px, py] = pts[i - 1];
+      for (let k = 1; k <= 6; k++) { const u = k / 6, j = k < 6 ? (rand(seed + i * 7 + k) - 0.5) * 26 : 0; g.lineTo(lerp(px, x, u) + j, lerp(py, y, u) + j); } });
+    g.closePath(); g.fill(); };
+  crag([[-M, 1600], [60, 1585], [190, 1630], [300, 1720], [360, 1820], [420, H + M], [-M, H + M]], 11);
+  crag([[W + M, 1640], [1010, 1650], [900, 1700], [820, 1790], [760, H + M], [W + M, H + M]], 23);
+  crag([[W + M, -M], [850, -M], [890, 90], [960, 180], [1040, 250], [W + M, 270]], 37);
+}
+const vig = mk(W, H), scrim = mk(W, H), grain = [];
+function buildScreen() {
+  let g = vig.getContext('2d'), gr = g.createRadialGradient(540, 1000, 420, 540, 1000, 1250);
+  gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.62)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g = scrim.getContext('2d'); g.translate(540, 460); g.scale(1, 0.42);
+  gr = g.createRadialGradient(0, 0, 0, 0, 0, 600); gr.addColorStop(0, 'rgba(0,0,0,0.42)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(-600, -600, 1200, 1200);
+  for (let k = 0; k < 4; k++) { const c = mk(256, 256), x = c.getContext('2d'), im = x.createImageData(256, 256);
+    for (let i = 0; i < 256 * 256; i++) { const v = 128 + (rand(i + k * 70001) - 0.5) * 120; im.data.set([v, v, v, 255], i * 4); }
+    x.putImageData(im, 0, 0); grain.push(ctx.createPattern(c, 'repeat')); }
+}
+
+// ---------- captions: setup in Inter, payoff in Garamond italic, emphasis from the *stars* in the beat sheet
+const FONT = { set: s => `600 ${s}px I`, em: s => `italic 600 ${Math.round(s * 1.22)}px G`, mono: s => `${s}px M` };
+function parseCap(s) {
+  const out = []; let em = false;
+  let prev = '';
+  s.split('*').forEach((part, i) => {
+    if (i) em = !em;
+    const glue = part.length && !/^\s/.test(part) && prev.length && !/\s$/.test(prev) && out.length;
+    prev = part || prev;
+    part.split(/\s+/).filter(Boolean).forEach((w, j) => out.push({ w, em, glue: glue && j === 0 }));
+  });
+  return out;
+}
+function layout(b) {
+  const ws = parseCap(b.caption), long = ws.length > 9, size = long ? 56 : ws.length <= 5 ? 78 : 68, lh = long ? 80 : 110;
+  const fe = ws.findIndex(w => w.em), emEnd = !long && fe > 0 && ws.slice(fe).every(w => w.em || w.glue);
+  ws.forEach(w => { ctx.font = w.em ? FONT.em(size) : FONT.set(size); w.wd = ctx.measureText(w.w).width; });
+  ctx.font = FONT.set(size); const sp = ctx.measureText(' ').width;
+  const wrap = maxW => { const lines = []; let cur = [], cw = 0;
+    ws.forEach((w, i) => {
+      const gap = w.glue ? 0 : sp, brk = emEnd && w.em && !ws[i - 1].em;
+      if (cur.length && !w.glue && (brk || cw + gap + w.wd > maxW)) { lines.push({ ws: cur, w: cw }); cur = []; cw = 0; }
+      cw += (cur.length ? gap : 0) + w.wd; cur.push(w);
+    });
+    lines.push({ ws: cur, w: cw }); return lines; };
+  let lines = wrap(900);                                           // balance: narrowest width that keeps the line count
+  for (let m = 880; m > 300; m -= 20) { const l2 = wrap(m); if (l2.length > lines.length) break; lines = l2; }
+  const cy = b.act === 'source' ? 470 : 440, top = cy - lines.length * lh / 2;
+  lines.forEach((ln, li) => { let x = 540 - ln.w / 2; ln.top = top + lh * li; ln.y = ln.top + lh * 0.76;
+    ln.ws.forEach((w, j) => { if (j) x += w.glue ? 0 : sp; w.x = x; w.y = ln.y; x += w.wd; }); });
+  const hit = (b.hits || []).find(h => h > b.t + 0.2 && h - b.t <= 1.2);
+  let k = 0, kh = 0;
+  ws.forEach(w => {
+    if (b.act === 'hook' && !w.em) w.tin = -1;                      // on screen at frame 0
+    else if (w.em && emEnd && hit !== undefined) { w.tin = hit + 0.04 * kh++; w.hit = true; }
+    else w.tin = b.t + 0.05 + 0.07 * k++ + (w.em && emEnd ? 0.12 : 0);
+  });
+  return { b, ws, lines, size, lh, last: Math.max(...ws.map(w => w.tin)) };
+}
+let CAPS = [];
+
+function drawCaption(t, L) {
+  const b = L.b, final = b === beats[beats.length - 1];
+  const xk = final ? 0 : easeIn(clamp((t - (end(b) - 0.25)) / 0.25));
+  const emCol = b.act === 'hook' ? rgba(P.text, 0.5) : P.emphasis;
+  ctx.save(); ctx.textBaseline = 'alphabetic'; ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 20;
+  L.lines.forEach(ln => {
+    ctx.save();
+    if (xk > 0) { ctx.beginPath(); ctx.rect(0, ln.top - 20, W, L.lh + 40); ctx.clip(); }
+    ln.ws.forEach(w => {
+      const a = clamp((t - w.tin) / (w.hit ? 0.22 : 0.3)); if (a <= 0) return;
+      const e = easeOut(a), s = w.hit ? lerp(1.12, 1, e) : 1;
+      ctx.globalAlpha = e * (1 - xk);
+      ctx.font = w.em ? FONT.em(L.size) : FONT.set(L.size);
+      ctx.fillStyle = w.em ? emCol : P.text;
+      ctx.filter = a < 1 ? `blur(${((1 - e) * 5).toFixed(2)}px)` : 'none';
+      ctx.save(); ctx.translate(w.x + w.wd / 2, w.y + (w.hit ? 0 : 18 * (1 - e)) - 48 * xk); ctx.scale(s, s);
+      ctx.fillText(w.w, -w.wd / 2, 0); ctx.restore();
+    });
+    ctx.restore();
+  });
+  ctx.filter = 'none';
+  if (b.act === 'hero') {                                          // underline draws on the hit
+    const em = L.ws.filter(w => w.em), u = prog(t, HERO + 0.12, HERO + 0.52);
+    if (u > 0) { const x0 = em[0].x, x1 = em[em.length - 1].x + em[em.length - 1].wd;
+      ctx.globalAlpha = 1 - xk; ctx.strokeStyle = P.emphasis; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.shadowBlur = 0;
+      ctx.beginPath(); ctx.moveTo(x0, em[0].y + 18 - 48 * xk); ctx.lineTo(lerp(x0, x1, u), em[0].y + 18 - 48 * xk); ctx.stroke(); }
+  }
+  if (b.act === 'source') {
+    const a1 = prog(t, b.t, b.t + 0.4), a2 = prog(t, L.last + 0.4, L.last + 0.8), top = L.lines[0].top, bot = L.lines[L.lines.length - 1].top + L.lh;
+    ctx.globalAlpha = 0.7 * a1 * (1 - xk); ctx.fillStyle = P.text;
+    const parts = [['THE PROPHET ', FONT.mono(28)], ['\uFDFA', '40px A'], [' SAID', FONT.mono(28)]];
+    const wd = parts.map(([s, f]) => (ctx.font = f, ctx.measureText(s).width)); let x = 540 - wd.reduce((a, c) => a + c) / 2;
+    parts.forEach(([s, f], i) => { ctx.font = f; ctx.fillText(s, x, top - 14); x += wd[i]; });
+    ctx.globalAlpha = 0.62 * a2 * (1 - xk); ctx.font = FONT.mono(28); ctx.textAlign = 'center';
+    ctx.fillText(D.sources[0].ref.toUpperCase().replace(/;\s*/g, '  ·  '), 540, bot + 40);
+  }
+  if (final) {
+    ctx.globalAlpha = 0.7 * prog(t, L.last + 0.2, L.last + 0.6); ctx.fillStyle = P.text; ctx.font = FONT.mono(30); ctx.textAlign = 'center';
+    ctx.fillText('@TheTazkiyyahGuide', 540, L.lines[L.lines.length - 1].top + L.lh + 50);
+  }
+  ctx.restore();
+}
+
+// ---------- the world, per frame
+function boulderPath(g, s) {
+  g.beginPath(); g.moveTo(170, H + M); g.bezierCurveTo(190, 1640, 250, 1420, 300, 1300); g.bezierCurveTo(330, 1220, 352, 1160, 410, 1124);
+  for (let x = 410; x <= 810; x += 3) g.lineTo(x, topY(x, s));
+  g.bezierCurveTo(850, 1128, 880, 1150, 905, 1200); g.bezierCurveTo(950, 1290, 940, 1360, 985, 1450); g.bezierCurveTo(1030, 1560, 1050, 1700, 1090, H + M); g.closePath();
+}
+function waves(dx, t) {
+  let y = 0;
+  for (const dr of drops) {
+    if (!dr.wet || t < dr.land) continue;
+    let tt = t - dr.land, amp = 1;
+    if (dr.land < B.sil.t && t > B.sil.t) { tt = B.sil.t - dr.land; amp = 1 - prog(t, B.sil.t, end(B.sil), easeInOut); }
+    const [A, dec, life] = WAVE[dr.kind]; if (tt > life || amp <= 0) continue;
+    const front = 190 * tt; if (dx > front) continue;
+    y += amp * A * Math.exp(-dec * tt) * Math.exp(-dx / 240) * Math.sin(0.15 * dx - 10 * tt) * clamp((front - dx) / 30);
+  }
+  return y;
+}
+function drawWater(t, s, Lb) {
+  if (s.fill <= 0.01) return;
+  const pts = [];
+  for (let x = BX - s.hw; x <= BX + s.hw; x += 3) {
+    const dx = Math.abs(x - BX), yw = s.level + waves(dx, t) + 0.8 * s.fill * Math.sin(dx * 0.05 - t * 1.5), yt = topY(x, s);
+    if (yt > yw) pts.push([x, yw, yt]);
+  }
+  if (pts.length < 2) return;
+  ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+  for (let i = pts.length - 1; i >= 0; i--) ctx.lineTo(pts[i][0], pts[i][2]); ctx.closePath();
+  const gr = ctx.createLinearGradient(0, s.level - 8, 0, s.level + s.d);
+  gr.addColorStop(0, mixc(mixc(P.secondary, P.dominant, 0.25), P.accent, Lb * 0.95));
+  gr.addColorStop(1, mixc(DARK, mixc(P.accent, P.dominant, 0.55), Lb));
+  ctx.globalAlpha = 0.93; ctx.fillStyle = gr; ctx.fill(); ctx.globalAlpha = 1;
+  ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+  ctx.strokeStyle = rgba(mixc(P.text, P.accent, Lb), 0.35 + 0.55 * Lb); ctx.lineWidth = 2.5; ctx.stroke();
+}
+function drawDrop(t, dr, Lb) {
+  const col = mixc(P.text, P.accent, Lb * 0.7);
+  if (t >= dr.s0 && t < dr.rel) {                                  // hanging and swelling: the anticipation
+    const u = clamp((t - dr.s0) / dr.sw), rr = 5 + 10 * easeOut(u), ry = rr * (1 + 0.35 * u * u * u), cy = TIP.y + rr * 0.9 + 8 * u * u * u;
+    ctx.fillStyle = rgba(col, 0.85); ctx.beginPath(); ctx.moveTo(TIP.x, TIP.y - 2);
+    ctx.bezierCurveTo(TIP.x - rr * 0.3, cy - ry * 0.9, TIP.x - rr, cy - ry * 0.6, TIP.x - rr, cy);
+    ctx.ellipse(TIP.x, cy, rr, ry, 0, Math.PI, 0, true);
+    ctx.bezierCurveTo(TIP.x + rr, cy - ry * 0.6, TIP.x + rr * 0.3, cy - ry * 0.9, TIP.x, TIP.y - 2); ctx.fill();
+    ctx.fillStyle = rgba(P.text, 0.95); ctx.beginPath(); ctx.arc(TIP.x - rr * 0.35, cy - ry * 0.2, rr * 0.22, 0, 7); ctx.fill();
+  } else if (t >= dr.rel && t < dr.land) {                         // falling, stretched by speed, with one frame of blur
+    const tt = t - dr.rel, y0 = TIP.y + 20, span = dr.y - y0, y = y0 + span * (tt / FALL) ** 2, v = 2 * span * tt / FALL ** 2;
+    ctx.strokeStyle = rgba(col, 0.3); ctx.lineWidth = 12; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(TIP.x, Math.max(y0, y - v / 30)); ctx.lineTo(TIP.x, y); ctx.stroke();
+    ctx.fillStyle = rgba(col, 0.9); ctx.beginPath(); ctx.ellipse(TIP.x, y, 10, 12 + Math.min(16, v * 0.007), 0, 0, 7); ctx.fill();
+  }
+}
+function drawSplash(t, dr, Lb) {
+  const tt = t - dr.land; if (tt < 0 || tt > 0.9) return;
+  const [n, spd, jet, jt] = SPL[dr.kind], col = mixc(P.text, P.accent, Lb * 0.7), y0 = dr.y;
+  if (!dr.wet) {                                                   // dry stone: a splat that leaves no mark
+    ctx.fillStyle = rgba(col, 0.7 * (1 - clamp(tt / 0.1)));
+    ctx.beginPath(); ctx.ellipse(TIP.x, y0 - 2, 10 + 160 * tt, 5, 0, 0, 7); ctx.fill();
+  } else if (jt && tt < jt) {                                      // water: the jet that rises after the drop
+    const h = jet * Math.sin(Math.PI * tt / jt), w = dr.kind === 'hero' ? 11 : 6;
+    ctx.fillStyle = rgba(col, 0.85); ctx.beginPath(); ctx.moveTo(TIP.x - w, y0); ctx.quadraticCurveTo(TIP.x - w * 0.3, y0 - h * 0.6, TIP.x, y0 - h);
+    ctx.quadraticCurveTo(TIP.x + w * 0.3, y0 - h * 0.6, TIP.x + w, y0); ctx.fill();
+    ctx.beginPath(); ctx.arc(TIP.x, y0 - h - w * 0.6, w * 0.6, 0, 7); ctx.fill();
+  }
+  for (let i = 0; i < n; i++) {                                    // crown droplets on parabolas
+    const sd = dr.land * 100 + i, a = -Math.PI / 2 + (rand(sd) - 0.5) * 2.4, v = spd * (0.6 + 0.6 * rand(sd + 50));
+    const x = TIP.x + Math.cos(a) * v * tt, y = y0 + Math.sin(a) * v * tt + 0.5 * 1900 * tt * tt;
+    if (y > y0 + 3) continue;
+    ctx.fillStyle = rgba(col, 0.85); ctx.beginPath(); ctx.arc(x, y, (dr.kind === 'hero' ? 5 : 3.5) * (1 - tt), 0, 7); ctx.fill();
+  }
+}
+const cz = mk(130, 80), czx = cz.getContext('2d'), czd = czx.createImageData(130, 80);
+function drawCaustics(t, C) {
+  if (C < 0.01) return;
+  const [r, g, b] = hex(P.accent);
+  const T = t * 0.5 + 23;
+  for (let j = 0; j < 80; j++) for (let i = 0; i < 130; i++) {
+    const px = i / 130 * 6.283 * 2.2 - 250, py = j / 80 * 6.283 * 1.35 - 250;
+    let ix = px, iy = py, c = 1;
+    for (let n = 0; n < 4; n++) {
+      const tt = T * (1 - 3.5 / (n + 1)), nx = px + Math.cos(tt - ix) + Math.sin(tt + iy), ny = py + Math.sin(tt - iy) + Math.cos(tt + ix);
+      ix = nx; iy = ny; c += 1 / Math.hypot(px / (Math.sin(ix + tt) / 0.005), py / (Math.cos(iy + tt) / 0.005));
+    }
+    c = 1.17 - Math.pow(c / 4, 1.4);
+    const ex = (i - 65) / 65, ey = (j - 48) / 48, edge = clamp(1 - ex * ex - ey * ey);
+    czd.data.set([r, g, b, 255 * clamp(Math.pow(Math.abs(c), 8) * C * edge * 0.8)], (j * 130 + i) * 4);
+  }
+  czx.putImageData(czd, 0, 0);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.imageSmoothingEnabled = true; ctx.drawImage(cz, 340, 790, 520, 320); ctx.restore();
+}
+const LS = 0.25, lc = mk(W * LS, H * LS), lx = lc.getContext('2d');
+function glow(g, x, y, rx, ry, col, a) {
+  if (a <= 0.003) return;
+  g.save(); g.translate(x, y); g.scale(1, ry / rx);
+  const gr = g.createRadialGradient(0, 0, 0, 0, 0, rx); gr.addColorStop(0, rgba(col, a)); gr.addColorStop(1, rgba(col, 0));
+  g.fillStyle = gr; g.fillRect(-rx, -rx, 2 * rx, 2 * rx); g.restore();
+}
+function shaft(g, xs, ys, col, I, fw = 110, ow = 75) {
+  g.filter = 'blur(3px)';
+  for (const [k, a] of [[1, 0.5], [1.6, 0.28], [2.4, 0.15]]) {
+    g.beginPath(); g.moveTo(OPEN.x - ow * k * 0.7, OPEN.y); g.lineTo(OPEN.x + ow * k * 0.7, OPEN.y);
+    g.lineTo(xs + fw * k, ys); g.lineTo(xs - fw * k, ys); g.closePath();
+    const gr = g.createLinearGradient(OPEN.x, OPEN.y, xs, ys); gr.addColorStop(0, rgba(col, 0.3 * I * a)); gr.addColorStop(1, rgba(col, 0.13 * I * a));
+    g.fillStyle = gr; g.fill();
+  }
+  g.filter = 'none';
+  glow(g, xs, ys, 190, 55, col, 0.55 * I);
+}
+function drawLight(t, c, s, Lt, Lb) {
+  lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, lc.width, lc.height);
+  lx.setTransform(LS, 0, 0, LS, 0, 0); applyCam(lx, c, 1); lx.globalCompositeOperation = 'lighter';
+  const col = mixc(P.text, KEY, Lt.warm);
+  glow(lx, OPEN.x, OPEN.y, 230, 150, col, 0.16 + 0.25 * Lt.I * (1 - Lt.s) + 0.3 * Lt.s * Lt.sm);
+  if (Lt.s < 0.99 && Lt.I > 0.01) shaft(lx, Lt.xs, surfaceY(Lt.xs, s), col, Lt.I * (1 - Lt.s));
+  if (Lt.s > 0.01) { shaft(lx, 560, FLOOR, col, 0.5 * Lt.s * Lt.sm, 640, 120); glow(lx, BX, 1130, 420, 90, col, 0.25 * Lt.s * Lt.sm); }
+  if (s.fill > 0.02) glow(lx, BX, s.level, s.hw * 1.15, 70, P.accent, 0.6 * Lb * s.fill);
+  for (const dr of drops) { const tt = t - dr.land;
+    if (tt >= 0 && tt < 0.25) glow(lx, BX, dr.y, dr.kind === 'hero' ? 150 : 70, dr.kind === 'hero' ? 150 : 70, P.text, (dr.kind === 'tl' ? 0.07 : 0.16) * (1 - tt / 0.25)); }
+  for (const dr of [...drops, LOOP]) if (t >= dr.s0 && t < dr.rel) glow(lx, TIP.x, TIP.y + 14, 60, 60, P.text, 0.22 * clamp((t - dr.s0) / dr.sw + 0.3));
+  if (t >= HERO) { const e = Math.exp(-(t - HERO) * 2.2); glow(lx, BX, s.level, 820, 820, P.accent, 0.42 * e); glow(lx, BX, s.level, 260, 160, P.text, 0.5 * e); }
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(lc, 0, 0, W, H); ctx.restore();
+}
+function drawDust(t, s, Lt) {
+  const I = Lt.I * (1 - Lt.s); if (I < 0.02) return;
+  const F = { x: Lt.xs, y: surfaceY(Lt.xs, s) }, vx = F.x - OPEN.x, vy = F.y - OPEN.y, vv = vx * vx + vy * vy;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = mixc(P.text, KEY, Lt.warm);
+  for (let i = 0; i < 70; i++) {
+    const x = rand(i) * 1100 - 10 + 25 * Math.sin(t * 0.25 + i), y = 200 + (((rand(i + 300) * 1250 - t * 10) % 1250) + 1250) % 1250;
+    const u = ((x - OPEN.x) * vx + (y - OPEN.y) * vy) / vv; if (u < 0 || u > 1) continue;
+    const dist = Math.hypot(x - OPEN.x - u * vx, y - OPEN.y - u * vy), hw = lerp(52, 110, u) * 1.4;
+    const a = I * clamp(1 - dist / hw) * 0.55 * (0.5 + 0.5 * Math.sin(t * 2 + i)); if (a < 0.01) continue;
+    ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(x, y, 1.4 + rand(i + 9) * 1.4, 0, 7); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawCounter(t) {
+  const vis = t < B.rep.t ? 0 : t < B.src.t ? prog(t, B.rep.t, B.rep.t + 0.3) * (t > B.hero.t ? lerp(1, 0.55, prog(t, B.hero.t, HERO)) : 1)
+            : t < B.cta.t ? 0.55 * (1 - prog(t, B.src.t, B.src.t + 0.4)) : prog(t, B.cta.t, B.cta.t + 0.2);
+  if (vis <= 0.01) return;
+  const pops = [...B.rep.hits, B.sil.t, B.cta.t];
+  let sc = 1; pops.forEach(p => { if (t >= p) sc = Math.max(sc, 1 + 0.06 * (1 - easeOut(clamp((t - p) / 0.2)))); });
+  const pulse = Math.sin(Math.PI * prog(t, B.sil.t, B.sil.t + 0.6, lin));
+  const col = t >= B.cta.t ? P.accent : mixc(P.text, P.accent, pulse);
+  ctx.save(); ctx.translate(930, 1030); ctx.scale(sc, sc); ctx.textAlign = 'right'; ctx.fillStyle = col;
+  ctx.globalAlpha = vis * 0.6; ctx.font = FONT.mono(28); ctx.fillText('DAY', 0, -58);
+  ctx.globalAlpha = vis * 0.92; ctx.font = FONT.mono(54); ctx.fillText(Math.floor(days(t)).toLocaleString('en-US'), 0, 0);
+  ctx.restore();
+}
+
+function render(t) {
+  const c = cam(t), s = state(t), Lt = light(t), Lb = basinLight(Lt);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
+  ctx.save(); applyCam(ctx, c, 1);
+  ctx.drawImage(bg, -M, -M);
+  let agit = 0; drops.forEach(dr => { const tt = t - dr.land; if (dr.wet && tt >= 0 && tt < 2) agit += WAVE[dr.kind][0] / 10 * Math.exp(-tt * 1.5); });
+  drawCaustics(t, Lb * s.fill * (0.55 + 0.45 * clamp(agit)));
+  ctx.save(); boulderPath(ctx, s); ctx.clip(); ctx.drawImage(rock, -M, -M);
+  if (s.d > 1) glow(ctx, BX, topY(BX, s), s.hw * 1.5, s.d * 1.3 + 30, '#000000', 0.35 * s.g);   // wet stone around the basin
+  drops.forEach(dr => { const tt = t - dr.land; if (!dr.wet && tt >= 0 && tt < 1.2) glow(ctx, BX, dr.y + 3, 50, 9, '#000000', 0.55 * (1 - tt / 1.2)); });
+  ctx.restore();
+  ctx.save(); ctx.beginPath(); for (let x = 410; x <= 810; x += 3) x === 410 ? ctx.moveTo(x, topY(x, s)) : ctx.lineTo(x, topY(x, s));
+  const rim = ctx.createLinearGradient(Lt.xs - 300, 0, Lt.xs + 300, 0), rc = mixc(P.text, KEY, Lt.warm), ri = Lt.I * (1 - Lt.s) * 0.7 + Lt.s * 0.25;
+  rim.addColorStop(0, rgba(rc, 0.08)); rim.addColorStop(0.5, rgba(rc, 0.08 + ri)); rim.addColorStop(1, rgba(rc, 0.08));
+  ctx.strokeStyle = rim; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+  drawWater(t, s, Lb);
+  ctx.fillStyle = rgba(mixc(P.text, KEY, Lt.warm), 0.25 + 0.5 * Lb); ctx.beginPath(); ctx.arc(TIP.x - 2, TIP.y - 6, 3, 0, 7); ctx.fill();
+  [...drops, LOOP].forEach(dr => { drawDrop(t, dr, Lb); drawSplash(t, dr, Lb); });
+  ctx.restore();
+  drawLight(t, c, s, Lt, Lb);
+  ctx.save(); applyCam(ctx, c, 1); drawDust(t, s, Lt); ctx.restore();
+  ctx.save(); applyCam(ctx, c, 1.6); ctx.drawImage(fg, -M, -M); ctx.restore();
+  ctx.fillStyle = `rgba(0,0,0,${(1 - expo(t)) * 0.9})`; ctx.fillRect(0, 0, W, H);
+  ctx.drawImage(vig, 0, 0);
+  ctx.save(); applyCam(ctx, c, 1); drawCounter(t); ctx.restore();
+  const cap = CAPS.find(L => t >= L.b.t - 0.001 && t < end(L.b) + (L.b === beats[beats.length - 1] ? 1 : 0));
+  if (cap) { ctx.globalAlpha = 0.85; ctx.drawImage(scrim, 0, 0); ctx.globalAlpha = 1; drawCaption(t, cap); }
+  ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.14; ctx.fillStyle = grain[Math.floor(t * 15) % 4];
+  ctx.translate(Math.floor(rand(Math.floor(t * 15)) * 256), Math.floor(rand(Math.floor(t * 15) + 7) * 256)); ctx.fillRect(-256, -256, W + 512, H + 512); ctx.restore();
+}
+window.render = render;
+// the sound script reads the same events, so every drip lands on its frame
+window.CUES = { drops: drops.map(d => ({ land: d.land, kind: d.kind, wet: d.wet })),
+                counter: [...B.rep.hits, B.cta.t], rush: [B.tl1.t, B.sil.t], hush: [B.sil.t, HERO], hero: HERO };
+
+Promise.all([document.fonts.load('600 64px I'), document.fonts.load('italic 600 80px G'), document.fonts.load('30px M'), document.fonts.load('40px A', '\uFDFA')])
+  .then(() => {
+    buildStatic(); buildScreen();
+    CAPS = beats.filter(b => b.caption).map(layout);
+    window.READY = true;
+    const q = new URLSearchParams(location.search);
+    if (q.has('capture')) return render(0);
+    if (q.has('t')) return render(Number(q.get('t')));
+    let t0 = null; const loop = now => { if (t0 === null) t0 = now; render(((now - t0) / 1000) % DUR); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  });
+</script>
+</body></html>

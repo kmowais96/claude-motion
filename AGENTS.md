@@ -10,6 +10,7 @@ The skills in `.claude/skills/` are the core of this repo. Claude Code and Curso
 - `review-loop/SKILL.md`: how to look at your own renders and what to check. Mandatory before saying a video is done.
 - `sound-design/SKILL.md`: writing a cue sheet for the `sfx` engine, levels, mastering, adding generators.
 - `web-sims/SKILL.md`: simulations and 3D pieces built as one HTML page and captured frame by frame to 60 fps (`sims/`).
+- `director/SKILL.md`: the chair above the others. One idea, one world, a beat sheet deciding movement, light, camera, sound and type for every beat, then `scan.py` to measure the render. Read it first when planning, building or reviewing a whole video.
 
 ## Making a video
 
@@ -51,7 +52,7 @@ Requirements: Node 20+, Python 3, ffmpeg. If `/usr/bin/chromium` (or `$REMOTION_
 ## Layout
 
 ```
-.claude/skills/          the rules: motion-design, review-loop, sound-design
+.claude/skills/          the rules: director, motion-design, review-loop, sound-design, web-sims
 sfx/                     sound engine: synth.py (generators), mix.py (placement, mastering), loudness.py
 sfx/cues/effort.py       example cue sheet
 scripts/sheet.mjs        contact sheets for visual review
