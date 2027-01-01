@@ -37,6 +37,32 @@ Motion graphics with type, UI and timed reveals stay in Remotion (`src/`).
 8. Capture: `node sims/capture.mjs <name> --size 1080x1350 --out out/sims/<name>.mp4`
    and look at a sheet of the final file before calling it done.
 
+## Real objects from the internet
+
+When the hero object, or any major prop, is a real thing (an oil lamp, a
+door, a chest, a ship, a minbar), don't invent its shape. Model it with
+`generate-3d`: it researches photos and real dimensions online, builds the
+model at real size in centimetres and checks it against the photos from
+every side. If the real thing moves, animate it with `generate-motion`
+(the lid, door or wick that tells its story). Then bring it into the sim:
+
+```bash
+node sims/kit/model-export.mjs model.js sims/<name>/lamp.json --poses 30   # --poses only if it moves
+```
+
+```js
+import {modelMesh} from '../kit/model.js';
+import LAMP from './lamp.json';
+const lamp = modelMesh(LAMP, {scale: 0.01});   // cm → metres
+scene.add(lamp);
+// in render(t): lamp.userData.pose(o) with o from the timeline, 0 closed … 1 open
+```
+
+Keep the model file and the photo sources next to the sim, and list the
+dimensions and sources in the video's script-and-sources notes. For a pixel
+version of the same object, use `generate-pixel`. The three skills come from
+[jackyliang/powerups](https://github.com/jackyliang/powerups) (MIT).
+
 ## Lessons from the examples
 
 - Bloom eats detail: keep emissive and additive layers under ~1.0 and raise
