@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "powerups": {
+      "source": {"source": "github", "repo": "jackyliang/powerups"}
+    }
+  },
+  "enabledPlugins": {
+    "powerups@powerups": true
+  }
+}
